@@ -79,12 +79,13 @@ header.over .bag span{background:#fff;color:#19110b}
 .visit{padding:90px 20px 20px;text-align:center}
 .visit h2{font-size:clamp(28px,3.4vw,40px)}
 .vsub{color:var(--muted);margin:8px 0 28px}
-.mapwin{position:relative;display:block;max-width:1000px;margin:0 auto;aspect-ratio:16/9;border:1px solid var(--line);background:var(--soft) url("img/shopfront.jpg") center/cover;overflow:hidden;text-decoration:none}
-.mapwin iframe{position:absolute;inset:0;width:100%;height:100%;border:0;pointer-events:none}
+.mapwin{position:relative;display:block;max-width:1000px;margin:0 auto;aspect-ratio:1206/876;border:1px solid var(--line);background:var(--soft);overflow:hidden;text-decoration:none;cursor:pointer}
+.mapwin img{width:100%;height:100%;object-fit:cover;object-position:49% 55%;transition:transform .8s}
+.mapwin:hover img{transform:scale(1.03)}
 .mapcta{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);display:inline-flex;align-items:center;gap:8px;background:var(--ink);color:var(--bg);border-radius:99px;padding:12px 22px;font-size:14px;font-weight:400;white-space:nowrap;box-shadow:0 4px 16px rgba(0,0,0,.25);transition:transform .3s}
 .mapcta svg{width:18px}
 .mapwin:hover .mapcta{transform:translateX(-50%) scale(1.04)}
-@media(max-width:760px){.mapwin{aspect-ratio:4/5}.visit{padding-top:60px}}
+@media(max-width:760px){.mapwin{aspect-ratio:1}.visit{padding-top:60px}}
 .details{padding:90px 0 70px}
 .details h2{text-align:center;font-size:clamp(28px,3.4vw,40px);margin-bottom:34px}
 .strip{display:flex;gap:4px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 4px 12px}
@@ -202,7 +203,7 @@ footer{border-top:1px solid var(--line);padding:60px 28px 40px}
   <h2>Visit our shop</h2>
   <p class="vsub">Fendak el Ghassal, Ben Youssef 418, medina of Marrakech</p>
   <a class="mapwin" id="mapwin" href="https://maps.app.goo.gl/QsNMcAPnP3YWEUnH9" target="_blank" rel="noopener" aria-label="Open our shop location in Google Maps">
-    <iframe id="mapframe" src="https://www.google.com/maps?q=Usfart%2C+Fendak+el+ghassal+ben+youssef+418%2C+Marrakesh+40000&z=17&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Map of our shop in Marrakech" tabindex="-1"></iframe>
+    <img src="img/map.jpg" alt="Satellite map showing our shop next to Madrasa Ben Youssef, Marrakech" loading="lazy">
     <span class="mapcta"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z"/></svg>Open in Google Maps</span>
   </a>
 </section>
