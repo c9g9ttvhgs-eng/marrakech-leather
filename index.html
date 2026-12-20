@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Marrakech Leather</title>
+<link rel="icon" href="img/logo.png">
+<meta name="claude:search" content="A one-page shop for two handmade hair-on leather bags, Shaggy and Sleek, from a Marrakech medina workshop. Visitors watch the shop in a full-screen video, browse large product photos and details, add bags to a basket and order through WhatsApp, with shipping agreed after the order. Minimal luxury fashion-house layout: white space, centred wordmark, thin type and full-bleed imagery.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#121110);--soft:light-dark(#f6f5f3,#1c1a18);--ink:light-dark(#19110b,#f2eee8);--muted:light-dark(#6b625b,#a9a29a);--line:light-dark(#e5e1dc,#34302c);--red:#a8361e}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{overflow-x:clip;scroll-behavior:smooth;scroll-padding-top:82px}
+body{margin:0;background:var(--bg);color:var(--ink);font:300 16px/1.6 Jost,"Futura","Century Gothic",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:300;margin:0;line-height:1.15}
+a{color:inherit}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:1px solid var(--ink);outline-offset:4px}
+img,video{display:block;max-width:100%}
+
+header{position:fixed;inset:0 0 auto;z-index:20;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:76px;padding:0 28px;background:var(--bg);border-bottom:1px solid var(--line);transition:background .3s,color .3s,border-color .3s}
+header.over{background:transparent;color:#fff;border-color:transparent}
+header .left{display:flex;gap:26px;font-size:14px}
+header .left a{text-decoration:none}
+.mark{display:flex;align-items:center;gap:14px;font-size:clamp(15px,2vw,21px);letter-spacing:.32em;text-decoration:none;font-weight:400;white-space:nowrap}
+.hlogo{width:58px;height:58px;border-radius:50%}
+header .right{display:flex;justify-content:flex-end}
+.bag{position:relative;background:none;border:0;cursor:pointer;min-width:44px;min-height:44px;display:grid;place-items:center}
+.bag svg{width:22px}
+.bag span{position:absolute;top:6px;right:4px;font-size:10px;background:var(--ink);color:var(--bg);border-radius:99px;min-width:16px;height:16px;display:grid;place-items:center;padding:0 4px}
+header.over .bag span{background:#fff;color:#19110b}
+
+.hero{position:relative;height:100vh;min-height:560px;background:#2a2420;color:#fff}
+.hero video{width:100%;height:100%;object-fit:cover;object-position:center 60%}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(0,0,0,.35),transparent 22%,transparent 40%,rgba(0,0,0,.7))}
+.hero .cap{position:absolute;left:50%;bottom:8vh;transform:translateX(-50%);width:min(92%,560px);text-align:center;z-index:1;padding:26px 24px 18px;background:rgba(20,14,10,.45);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);text-shadow:0 1px 12px rgba(0,0,0,.5)}
+.caplogo{width:96px;height:96px;margin:-74px auto 12px;border-radius:50%;box-shadow:0 4px 18px rgba(0,0,0,.35)}
+.hero h1{font-size:clamp(34px,5vw,56px)}
+.hero p{margin:10px 0 22px;font-size:17px}
+.link{display:inline-block;text-decoration:none;border-bottom:1px solid currentColor;padding:6px 0;font-size:15px;min-height:44px;line-height:32px}
+
+.intro{text-align:center;padding:90px 20px 50px;max-width:680px;margin:0 auto}
+.intro h2{font-size:clamp(28px,3.6vw,40px);margin-bottom:14px}
+.intro p{color:var(--muted);margin:0}
+
+.prods{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px;max-width:900px;margin:0 auto;padding:0 20px 80px}
+.prod{background:var(--soft);display:flex;flex-direction:column;border:1px solid var(--line);padding:14px}
+.prod .pic{aspect-ratio:4/5;overflow:hidden;background:#d9d2c8}
+.prod .pic img{width:100%;height:100%;object-fit:cover;transition:transform .8s}
+.prod:hover .pic img{transform:scale(1.03)}
+.prod .info{padding:18px 10px 12px;text-align:center;display:grid;gap:6px;justify-items:center}
+.prod h3{font-size:22px}
+.prod .price{font-size:16px}
+.prod .note{font-size:13px;color:var(--muted)}
+.prod .desc{font-size:14px;color:var(--muted);max-width:30em}
+.thumbs{display:flex;gap:8px;justify-content:center;margin:4px 0}
+.thumbs button{width:52px;height:52px;padding:0;border:1px solid var(--line);background:none;cursor:pointer;opacity:.7}
+.thumbs button:hover{opacity:1}
+.thumbs img{width:100%;height:100%;object-fit:cover}
+.add{margin-top:8px;background:var(--ink);color:var(--bg);border:0;border-radius:99px;padding:13px 30px;cursor:pointer;font-size:14px;min-height:44px}
+
+.custom{text-align:center;padding:0 20px 80px;max-width:520px;margin:0 auto}
+.cbtn{display:inline-flex;align-items:center;gap:10px;border:1px solid var(--ink);border-radius:99px;padding:12px 26px;text-decoration:none;font-size:15px;font-weight:400;min-height:44px;transition:background .3s,color .3s}
+.cbtn:hover{background:var(--ink);color:var(--bg)}
+.cbtn svg{width:22px;animation:sew 2.6s ease-in-out infinite}
+.cbtn .thread{stroke-dasharray:24;stroke-dashoffset:24;animation:thread 2.6s ease-in-out infinite}
+@keyframes sew{0%,100%{transform:rotate(0)}50%{transform:rotate(-14deg) translateY(-1px)}}
+@keyframes thread{60%,100%{stroke-dashoffset:0}}
+.custom2{display:grid;justify-items:center;gap:10px;text-align:center}
+.custom p{font-size:14px;color:var(--muted);margin:14px 0 0}
+.band{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;background:var(--soft)}
+.band img{width:100%;aspect-ratio:1;object-fit:cover;object-position:center 40%}
+.band .txt{padding:40px clamp(24px,6vw,90px)}
+.band h2{font-size:clamp(28px,3.4vw,40px);margin-bottom:16px}
+.band p{color:var(--muted)}
+
+.details{padding:90px 0 70px}
+.details h2{text-align:center;font-size:clamp(28px,3.4vw,40px);margin-bottom:34px}
+.strip{display:flex;gap:4px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 4px 12px}
+.strip figure{margin:0;flex:0 0 min(80%,380px);scroll-snap-align:start}
+.strip img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.arrows{display:flex;justify-content:center;gap:10px;margin-top:16px}
+.arrows button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:none;cursor:pointer;font-size:18px}
+
+.checkout{background:var(--soft);padding:90px 20px}
+.box{max-width:1000px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:start}
+.checkout h2{font-size:clamp(28px,3.4vw,40px);margin-bottom:24px}
+.line{display:flex;gap:14px;align-items:center;padding:16px 0;border-bottom:1px solid var(--line)}
+.line img{width:64px;height:80px;object-fit:cover}
+.line .nm{flex:1}
+.qty{display:flex;align-items:center;gap:8px}
+.qty button{width:32px;height:32px;border-radius:50%;border:1px solid var(--line);background:none;cursor:pointer}
+.total{display:flex;justify-content:space-between;padding-top:18px;font-size:18px;font-weight:400}
+.small{font-size:13px;color:var(--muted)}
+.empty{color:var(--muted)}
+
+form{display:grid;gap:18px}
+.f{position:relative;display:block;padding-top:16px}
+.f input{width:100%;background:transparent;border:0;border-bottom:1px solid var(--muted);padding:10px 26px 10px 0;font-size:16px;border-radius:0;outline:0}
+.f .lb{position:absolute;left:0;top:26px;color:var(--muted);transition:top .25s,font-size .25s;pointer-events:none}
+.f .ph{position:absolute;left:0;top:26px;color:var(--muted);opacity:0;pointer-events:none;white-space:nowrap;overflow:hidden;max-width:100%;transition:opacity .2s}
+.f .ph::after{content:"|";animation:blink 1s steps(1) infinite}
+.f::after{content:"";position:absolute;left:0;bottom:0;height:1px;width:100%;background:var(--ink);transform:scaleX(0);transform-origin:left;transition:transform .4s}
+.f .tick{position:absolute;right:0;top:26px;opacity:0;transition:.3s}
+.f:focus-within::after{transform:scaleX(1)}
+.f:focus-within .lb,.f.filled .lb{top:0;font-size:12px;color:var(--ink)}
+.f:focus-within:not(.filled) .ph{opacity:.7}
+.f.filled .tick{opacity:1}
+.f.nudge{animation:nudge .5s}
+
+.wa{position:relative;display:flex;align-items:center;justify-content:center;gap:10px;background:var(--ink);color:var(--bg);border-radius:99px;padding:16px 24px;text-decoration:none;font-size:15px;font-weight:400;min-height:52px;cursor:pointer;overflow:hidden;transition:background .3s}
+.wa svg{width:20px;flex:none}
+.wa.armed{background:#1f8f4e;color:#fff;animation:pulse 1.4s ease-in-out infinite}
+.wa.armed::before{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.35) 50%,transparent 70%);transform:translateX(-100%);animation:shine 1.8s ease-in-out infinite}
+.wa .tap{display:none;width:22px;animation:tap 1.4s ease-in-out infinite}
+.wa.armed .tap{display:block}
+.notice{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s}
+.notice>div{overflow:hidden}
+.notice.show{grid-template-rows:1fr}
+.notice .in{border:1px solid var(--red);color:var(--ink);background:var(--bg);padding:14px 16px;font-size:14px;display:flex;gap:12px;align-items:flex-start}
+.notice .in b{font-weight:500;color:var(--red)}
+.notice .ic{flex:none;width:22px;height:22px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font-size:13px;font-weight:500}
+.msg{font-size:14px;color:var(--red);min-height:1em;margin:0}
+@keyframes blink{50%{opacity:0}}
+@keyframes nudge{20%,60%{transform:translateX(-5px)}40%,80%{transform:translateX(5px)}}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(31,143,78,.5);transform:scale(1)}50%{box-shadow:0 0 0 12px rgba(31,143,78,0);transform:scale(1.025)}}
+@keyframes shine{to{transform:translateX(100%)}}
+@keyframes tap{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px) scale(.92)}}
+
+footer{border-top:1px solid var(--line);padding:60px 28px 40px}
+.fcols{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px;font-size:14px}
+.fcols h4{font-weight:400;margin:0 0 12px;font-size:14px}
+.fcols a{display:block;text-decoration:none;color:var(--muted);padding:4px 0}
+.fbot{text-align:center;margin-top:50px}
+.fbot img{width:150px;height:150px;margin:0 auto 16px}
+.fbot .mark{font-size:16px}
+
+@media(max-width:760px){
+ header{padding:0 14px}header .left a.hide{display:none}
+ .mark span{display:none}.hlogo{width:56px;height:56px}
+ .band,.box,.fcols{grid-template-columns:minmax(0,1fr)}
+ .prods{grid-template-columns:minmax(0,1fr);width:80%;padding:0 0 60px;gap:28px}
+ .intro,.details{padding-top:60px}
+ .checkout{padding:60px 20px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header id="hdr" class="over">
+  <nav class="left"><a href="#bags">Bags</a><a class="hide" href="#details">Details</a><a class="hide" href="#story">Our shop</a></nav>
+  <a class="mark" href="#top"><img class="hlogo" src="img/logo.png" alt="" width="58" height="58"><span>MARRAKECH LEATHER</span></a>
+  <div class="right"><button class="bag" id="goCart" aria-label="Basket"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M5 8h14l-1 13H6L5 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span id="count">0</span></button></div>
+</header>
+
+<section class="hero" id="top">
+  <video src="hero.mp4" poster="hero-poster.jpg" autoplay muted loop playsinline aria-label="Our leather shop in the Marrakech medina"></video>
+  <div class="cap">
+    <h1>Shaggy &amp; Sleek</h1>
+    <p>Hair-on leather bags, handmade in the medina of Marrakech</p>
+    <a class="link" href="#bags">Discover the bags</a>
+  </div>
+</section>
+
+<div class="intro" id="bags">
+  <h2>Shaggy or Sleek?</h2>
+  <p>Two hair-on leather bags, cut and stitched by hand in our shop. Every hide is different, so no two bags are exactly alike.</p>
+</div>
+
+<div class="prods" id="products"></div>
+
+<div class="custom" id="custom">
+  <a class="cbtn" href="https://wa.me/212617233240?text=Hi%20Marrakech%20Leather%2C%20I%20want%20to%20customize%20a%20bag" target="_blank" rel="noopener">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path d="M4 20 18 6"/><circle cx="19" cy="5" r="1.6"/><path class="thread" d="M19 6.6c0 4-6 3-6 7s5 4 6 6"/></svg>
+    Customize your bag
+  </a>
+  <p>Want a different hide, size or strap? Tap the button and tell us on WhatsApp. We make it by hand, just for you.</p>
+</div>
+
+<section class="band" id="story">
+  <img src="img/shopfront.jpg" alt="The front of our leather shop in the Marrakech medina, with bags and slippers on display">
+  <div class="txt">
+    <h2>From our shop in the medina</h2>
+    <p>Marrakech Leather is a family leather shop in the old medina of Marrakech. We choose every hide ourselves and make each bag by hand, from the first cut to the last stitch.</p>
+    <p>We ship to every country in the world.</p>
+    <a class="link" id="mapLink" href="https://maps.app.goo.gl/QsNMcAPnP3YWEUnH9" rel="noopener">Find our shop</a>
+  </div>
+</section>
+
+<section class="details" id="details">
+  <h2>The details</h2>
+  <div class="strip" id="strip" tabindex="0">
+    <figure><img src="img/lock.jpg" alt="Turn-lock on the Shaggy bag"></figure>
+    <figure><img src="img/buckle.jpg" alt="Buckle on the Shaggy strap"></figure>
+    <figure><img src="img/stitch.jpg" alt="Stitching on the Sleek strap"></figure>
+    <figure><img src="img/in-hand.jpg" alt="Shaggy and Sleek held in hand"></figure>
+    <figure><img src="img/hook.jpg" alt="Shaggy and Sleek bags side by side"></figure>
+  </div>
+  <div class="arrows"><button id="prev" aria-label="Previous">←</button><button id="next" aria-label="Next">→</button></div>
+</section>
+
+<section class="checkout" id="basket">
+  <div class="box">
+    <div>
+      <h2>Your basket</h2>
+      <div id="lines"></div>
+      <div class="total"><span>Total</span><span id="total">€0</span></div>
+      <p class="small">Price of the bags only. Shipping is agreed with you on WhatsApp.</p>
+    </div>
+    <form id="order" novalidate>
+      <h2>Your details</h2>
+      <label class="f"><span class="lb">Full name</span><span class="ph" data-ex="Sara Benali|John Smith|Yuki Tanaka"></span><input id="fname" required autocomplete="name"><span class="tick">✓</span></label>
+      <label class="f"><span class="lb">Shipping address, city and country</span><span class="ph" data-ex="12 Rue de Rivoli, Paris, France|221 Baker St, London, UK"></span><input id="faddr" required autocomplete="street-address"><span class="tick">✓</span></label>
+      <div class="notice" id="notice"><div><div class="in"><span class="ic">!</span><span><b>Shipping is not included in this price.</b> We will agree the shipping cost with you on WhatsApp, depending on your country. Tap the button again to send your order.</span></div></div></div>
+      <a class="wa" id="wa" href="#basket" role="button">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3a.5.5 0 0 0 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.4-.3Z"/></svg>
+        <span id="waText">Order now from WhatsApp</span>
+        <svg class="tap" viewBox="0 0 24 24" fill="currentColor"><path d="M9 11V5a2 2 0 0 1 4 0v5l4.3 1a2 2 0 0 1 1.6 2.3L18 19a3 3 0 0 1-3 2.5h-3.5a3 3 0 0 1-2.4-1.2L5.5 15a1.6 1.6 0 0 1 2.3-2.2L9 14Z"/></svg>
+      </a>
+      <p class="msg" id="msg" aria-live="polite"></p>
+      <div class="custom2">
+        <span class="small">or</span>
+        <a class="cbtn" href="https://wa.me/212617233240?text=Hi%20Marrakech%20Leather%2C%20I%20want%20to%20customize%20a%20bag" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path d="M4 20 18 6"/><circle cx="19" cy="5" r="1.6"/><path class="thread" d="M19 6.6c0 4-6 3-6 7s5 4 6 6"/></svg>
+          Customize your bag
+        </a>
+        <span class="small">No need to fill anything in. One tap opens WhatsApp.</span>
+      </div>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="fcols">
+    <div><h4>Order and help</h4><a href="https://wa.me/212617233240" rel="noopener">WhatsApp +212 617 233 240</a><a href="#custom">Customize your bag</a><a href="#basket">Your basket</a></div>
+    <div><h4>The bags</h4><a href="#bags">Shaggy</a><a href="#bags">Sleek</a><a href="#details">The details</a></div>
+    <div><h4>The shop</h4><a href="#story">Our story</a><a href="https://maps.app.goo.gl/QsNMcAPnP3YWEUnH9" rel="noopener">Medina, Marrakech, Morocco</a></div>
+  </div>
+  <div class="fbot"><span class="mark" style="justify-content:center">MARRAKECH LEATHER</span><p class="small">Handmade in Marrakech. We ship worldwide.</p></div>
+</footer>
+
+<script>
+{
+const WA_NUMBER='212617233240';
+const P=[
+ {id:'shaggy',name:'Shaggy',price:120,desc:'Long-hair leather with black trim, an adjustable buckle strap and a turn-lock flap.',pics:['img/shaggy.jpg','img/shaggy-details.jpg']},
+ {id:'sleek',name:'Sleek',price:100,desc:'Short-hair leather with suede inside, a centre seam and a hand-stitched strap.',pics:['img/sleek.jpg','img/sleek-details.jpg']}
+];
+const $=i=>document.getElementById(i);
+let cart={};
+try{cart=JSON.parse(localStorage.getItem('ml-cart'))||{}}catch(e){}
+const save=()=>{try{localStorage.setItem('ml-cart',JSON.stringify(cart))}catch(e){}};
+const ids=()=>Object.keys(cart).filter(k=>cart[k]>0&&P.some(p=>p.id===k));
+
+$('products').innerHTML=P.map(p=>`<article class="prod"><div class="pic"><img id="pic-${p.id}" src="${p.pics[0]}" alt="${p.name} hair-on leather bag"></div><div class="info"><div class="thumbs">${p.pics.map((u,i)=>`<button data-pic="${p.id}" data-src="${u}" aria-label="${p.name} photo ${i+1}"><img src="${u}" alt=""></button>`).join('')}</div><h3>${p.name}</h3><div class="price">€${p.price}</div><div class="note">Shipping not included</div><p class="desc">${p.desc}</p><button class="add" data-add="${p.id}">Add to basket</button></div></article>`).join('');
+
+let armed=false;
+function disarm(){armed=false;const w=$('wa');w.classList.remove('armed');w.setAttribute('href','#basket');w.removeAttribute('target');$('waText').textContent='Order now from WhatsApp';$('notice').classList.remove('show')}
+function render(){
+  let n=0,t=0;const k=ids();
+  $('lines').innerHTML=k.length?k.map(id=>{const p=P.find(x=>x.id===id);n+=cart[id];t+=cart[id]*p.price;return `<div class="line"><img src="${p.pics[0]}" alt=""><div class="nm">${p.name}<br><span class="small">€${p.price}</span></div><span class="qty"><button data-q="${id}" data-d="-1" aria-label="Less">−</button>${cart[id]}<button data-q="${id}" data-d="1" aria-label="More">+</button></span></div>`}).join(''):'<p class="empty">Your basket is empty.</p>';
+  $('total').textContent='€'+t;$('count').textContent=n;save();
+}
+function message(){
+  let t=0;
+  const items=ids().map(id=>{const p=P.find(x=>x.id===id);t+=cart[id]*p.price;return `- ${cart[id]} x ${p.name} (€${p.price}) = €${cart[id]*p.price}`});
+  return ['Hello Marrakech Leather, I would like to order:',...items,`Total: €${t} (without shipping)`,'Please tell me the shipping cost.','',`Name: ${$('fname').value.trim()}`,`Shipping address: ${$('faddr').value.trim()}`].join('\n');
+}
+document.addEventListener('click',e=>{
+  const a=e.target.closest('[data-add]');if(a){cart[a.dataset.add]=(cart[a.dataset.add]||0)+1;render();disarm();a.textContent='Added ✓';setTimeout(()=>a.textContent='Add to basket',1200)}
+  const q=e.target.closest('[data-q]');if(q){cart[q.dataset.q]=Math.max(0,(cart[q.dataset.q]||0)+ +q.dataset.d);render();disarm()}
+  const t=e.target.closest('[data-pic]');if(t)$('pic-'+t.dataset.pic).src=t.dataset.src;
+});
+$('wa').addEventListener('click',e=>{
+  if(armed){ // second tap: the link itself opens WhatsApp with the message
+    $('msg').textContent='';
+    setTimeout(()=>{cart={};render();$('order').reset();document.querySelectorAll('.f').forEach(l=>l.classList.remove('filled'));disarm()},800);
+    return;
+  }
+  e.preventDefault();
+  if(!ids().length){$('msg').textContent='Add a bag to your basket first.';$('bags').scrollIntoView();return}
+  const bad=[...document.querySelectorAll('.f input')].filter(i=>!i.value.trim());
+  if(bad.length){$('msg').textContent='Please write your name and shipping address.';bad.forEach(i=>{const l=i.parentNode;l.classList.remove('nudge');void l.offsetWidth;l.classList.add('nudge')});bad[0].focus();return}
+  $('msg').textContent='';
+  armed=true;
+  const w=$('wa');
+  w.href='https://wa.me/'+WA_NUMBER+'?text='+encodeURIComponent(message());
+  w.target='_blank';w.rel='noopener';
+  w.classList.add('armed');$('waText').textContent='Tap again to open WhatsApp';
+  $('notice').classList.add('show');
+});
+$('order').addEventListener('submit',e=>{e.preventDefault();$('wa').click()});
+document.querySelectorAll('.f input').forEach(i=>{
+  const up=()=>{i.parentNode.classList.toggle('filled',!!i.value.trim());if(armed)disarm()};
+  i.addEventListener('input',up);up();
+});
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+document.querySelectorAll('.f .ph').forEach(ph=>{
+  const ex=ph.dataset.ex.split('|');let w=0,c=0,del=false;
+  if(still){ph.textContent=ex[0];return}
+  (function tick(){
+    const s=ex[w];
+    if(!del){c++;if(c>s.length){del=true;return setTimeout(tick,1400)}}
+    else{c--;if(c<0){del=false;c=0;w=(w+1)%ex.length}}
+    ph.textContent=s.slice(0,c);setTimeout(tick,del?35:90);
+  })();
+});
+const hdr=$('hdr'),hero=document.querySelector('.hero');
+const onScroll=()=>hdr.classList.toggle('over',scrollY<hero.offsetHeight-160);
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+$('goCart').onclick=()=>$('basket').scrollIntoView();
+const strip=$('strip'),step=()=>strip.querySelector('figure').offsetWidth+4;
+$('prev').onclick=()=>strip.scrollBy({left:-step(),behavior:'smooth'});
+$('next').onclick=()=>strip.scrollBy({left:step(),behavior:'smooth'});
+strip.addEventListener('keydown',e=>{if(e.key==='ArrowRight')$('next').click();if(e.key==='ArrowLeft')$('prev').click()});
+render();
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
