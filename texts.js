@@ -48,7 +48,9 @@ window.TEXTS = {
     address: 'Shipping address, city and country',
     needAddress: 'Write the address for your bag.',
     order: 'Order on WhatsApp', pay: 'You agree the payment with us on WhatsApp.',
-    sent: 'Your order is written in WhatsApp. Press send there.', clear: 'Empty the basket',
+    twoOrders: 'Two orders: send both on WhatsApp.', tripsRides: 'Excursions and transport',
+    sent: 'Your order is written in WhatsApp. Press send there.', next: 'Then come back here for the second one.',
+    clear: 'Empty the basket',
 
     picturesLead: 'On the road and in the shop.',
     before: 'Previous', after: 'Next', close: 'Close', play: 'Play the video', open: 'Open: {name}',
@@ -75,13 +77,13 @@ window.TEXTS = {
 
     credits: 'Photo credits', creditsText: 'From Flickr, cropped, under the licence',
 
-    msgOrder: 'Hello Marrakech Leather, I would like to order:',
+    msgOrder: 'Hello, I would like to order:', msgBook: 'Hello, I would like to book:',
     msgDay: 'Day', msgFirstDay: 'Day of the first trip', msgHour: 'Hour', msgPeople: 'People', msgPlace: 'Staying at',
     msgPrice: 'Price', msgQuantity: 'Quantity', msgBag: 'bag',
     msgPackage: 'package', msgShipping: 'Shipping is not included.', msgName: 'Name', msgAddress: 'Ship to',
-    msgCustom: 'Hello Marrakech Leather, I want to customize a bag.',
-    msgHello: 'Hello Marrakech Leather,',
-    msgReview: 'Hello Marrakech Leather, here is my review:', msgStars: 'Stars'
+    msgCustom: 'Hello, I want to customize a bag.',
+    msgHello: 'Hello,',
+    msgReview: 'Hello, here is my review:', msgStars: 'Stars'
   },
 
   fr: {
@@ -132,7 +134,9 @@ window.TEXTS = {
     address: 'Adresse de livraison, ville et pays',
     needAddress: 'Écrivez l’adresse pour votre sac.',
     order: 'Commander sur WhatsApp', pay: 'Le paiement se convient avec nous sur WhatsApp.',
-    sent: 'Votre commande est écrite dans WhatsApp. Appuyez là-bas sur envoyer.', clear: 'Vider le panier',
+    twoOrders: 'Deux commandes : envoyez les deux sur WhatsApp.', tripsRides: 'Excursions et transport',
+    sent: 'Votre commande est écrite dans WhatsApp. Appuyez là-bas sur envoyer.', next: 'Revenez ensuite ici pour la deuxième.',
+    clear: 'Vider le panier',
 
     picturesLead: 'Sur la route et à la boutique.',
     before: 'Précédente', after: 'Suivante', close: 'Fermer', play: 'Lire la vidéo', open: 'Ouvrir : {name}',
@@ -159,13 +163,13 @@ window.TEXTS = {
 
     credits: 'Crédits photo', creditsText: 'De Flickr, recadrées, sous licence',
 
-    msgOrder: 'Bonjour Marrakech Leather, je voudrais commander :',
+    msgOrder: 'Bonjour, je voudrais commander :', msgBook: 'Bonjour, je voudrais réserver :',
     msgDay: 'Jour', msgFirstDay: 'Jour de la première excursion', msgHour: 'Heure', msgPeople: 'Personnes', msgPlace: 'Logement',
     msgPrice: 'Prix', msgQuantity: 'Quantité', msgBag: 'sac',
     msgPackage: 'formule', msgShipping: 'La livraison n’est pas comprise.', msgName: 'Nom', msgAddress: 'Livrer à',
-    msgCustom: 'Bonjour Marrakech Leather, je voudrais personnaliser un sac.',
-    msgHello: 'Bonjour Marrakech Leather,',
-    msgReview: 'Bonjour Marrakech Leather, voici mon avis :', msgStars: 'Étoiles'
+    msgCustom: 'Bonjour, je voudrais personnaliser un sac.',
+    msgHello: 'Bonjour,',
+    msgReview: 'Bonjour, voici mon avis :', msgStars: 'Étoiles'
   },
 
   es: {
@@ -216,7 +220,9 @@ window.TEXTS = {
     address: 'Dirección de envío, ciudad y país',
     needAddress: 'Escribe la dirección para tu bolso.',
     order: 'Pedir por WhatsApp', pay: 'El pago lo acuerdas con nosotros por WhatsApp.',
-    sent: 'Tu pedido está escrito en WhatsApp. Pulsa enviar allí.', clear: 'Vaciar la cesta',
+    twoOrders: 'Dos pedidos: envía los dos por WhatsApp.', tripsRides: 'Excursiones y transporte',
+    sent: 'Tu pedido está escrito en WhatsApp. Pulsa enviar allí.', next: 'Después vuelve aquí para el segundo.',
+    clear: 'Vaciar la cesta',
 
     picturesLead: 'En la ruta y en la tienda.',
     before: 'Anterior', after: 'Siguiente', close: 'Cerrar', play: 'Ver el vídeo', open: 'Abrir: {name}',
@@ -243,12 +249,12 @@ window.TEXTS = {
 
     credits: 'Créditos de las fotos', creditsText: 'De Flickr, recortadas, con licencia',
 
-    msgOrder: 'Hola Marrakech Leather, quiero pedir:',
+    msgOrder: 'Hola, quiero pedir:', msgBook: 'Hola, quiero reservar:',
     msgDay: 'Día', msgFirstDay: 'Día de la primera excursión', msgHour: 'Hora', msgPeople: 'Personas', msgPlace: 'Alojamiento',
     msgPrice: 'Precio', msgQuantity: 'Cantidad', msgBag: 'bolso',
     msgPackage: 'paquete', msgShipping: 'El envío no está incluido.', msgName: 'Nombre', msgAddress: 'Enviar a',
-    msgCustom: 'Hola Marrakech Leather, quiero personalizar un bolso.',
-    msgHello: 'Hola Marrakech Leather,',
-    msgReview: 'Hola Marrakech Leather, esta es mi opinión:', msgStars: 'Estrellas'
+    msgCustom: 'Hola, quiero personalizar un bolso.',
+    msgHello: 'Hola,',
+    msgReview: 'Hola, esta es mi opinión:', msgStars: 'Estrellas'
   }
 };

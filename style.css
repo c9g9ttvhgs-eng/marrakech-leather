@@ -38,6 +38,7 @@ a,button,select,label,summary{touch-action:manipulation} /* quick taps never zoo
 .pill{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 28px;border:1px solid var(--ink);border-radius:999px;background:none;color:var(--ink);font-size:17px;line-height:1.15;text-align:center;text-decoration:none;transition:background-color .2s,border-color .2s,color .2s}
 .pill svg{flex:none}
 .pill.solid{background:var(--ink);color:var(--bg)}
+.pill.went{background:none;color:var(--ink)}
 .pill.wide{width:100%}
 .pill.tall{min-height:56px;font-size:18px}
 .pill.done,.pill[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
@@ -199,6 +200,10 @@ html:has(dialog[open]){overflow:hidden}
 #empty p{margin-bottom:12px}
 #checkout{display:grid;gap:18px;padding-top:26px;container-type:inline-size}
 #checkout .big{margin:-14px 0 8px}
+#orders{display:grid;gap:12px}
+#orders a:has(.num){padding:6px 24px;text-align:left}
+#orders .num{margin-left:auto;padding-bottom:var(--sit);font-size:26px;white-space:nowrap}
+#orders small{font-size:15px}
 #sent{padding:16px 18px 8px;border:1px solid var(--line)}
 #clear{display:block}
 

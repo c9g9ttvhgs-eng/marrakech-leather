@@ -1,6 +1,6 @@
 /*
   Everything the shop may want to change is in this file:
-  phone number, prices, hours, full days, trips, cars, packages, bags,
+  WhatsApp numbers, prices, hours, full days, trips, cars, packages, bags,
   reviews and pictures.
 
   PRICES are written by hand, one for each currency. They do not follow
@@ -13,8 +13,17 @@
   The two bag prices in euros are the real ones.
 */
 window.SHOP = {
-  whatsapp: '212617233240',
-  phone: '+212 617 233 240',
+  // The first line of every message that arrives in WhatsApp.
+  messageName: "I'm not a tourist guide",
+
+  // Where the orders arrive. Country code first, no + and no spaces.
+  // Bags are one order, excursions with transport another. A visitor who
+  // takes both gets two buttons and sends two messages.
+  whatsapp: {
+    bags: '212617233240', // also questions and reviews
+    trips: '212617233240' // excursions, packages and transport
+  },
+  phone: '+212 617 233 240', // the number shown at the foot of the page
   map: 'https://maps.app.goo.gl/QsNMcAPnP3YWEUnH9',
 
   // The currency each language opens with. The visitor can change it.

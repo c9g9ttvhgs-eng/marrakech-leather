@@ -9,6 +9,8 @@
   // What the visitor must write before a booking goes in the basket.
   const ASK = { trip: ['place', 'who'], pack: ['place', 'who'], ride: ['from', 'to'] };
   const NEED = { place: 'needPlace', who: 'needWho', from: 'needFrom', to: 'needTo' };
+  // Excursions and transport are one order, bags another: two buttons, two messages, two numbers.
+  const ORDER = { trips: l => l.kind !== 'bag', bags: l => l.kind === 'bag' };
   const NB = '\u00a0';
   const calm = matchMedia('(prefers-reduced-motion:reduce)');
 
@@ -44,7 +46,9 @@
   const wrote = key => (you[key] || '').trim();
   const whole = l => l && find(l.kind, l.id) && l.n > 0
     && (l.kind === 'bag' || (l.day >= first && ASK[l.kind].every(k => k === 'who' || l[k])));
-  let basket = [].concat(memory('localStorage', 'ml-basket') || []).filter(whole);
+  const inOrder = list => list.sort((a, b) => ORDER.bags(a) - ORDER.bags(b)); // bags last
+  let basket = inOrder([].concat(memory('localStorage', 'ml-basket') || []).filter(whole));
+  let opened = memory('sessionStorage', 'ml-opened') || {}; // the orders already opened in WhatsApp
   const shown = {}; // the photo on view for each bag
 
   /* Words, days and money in the visitor's language */
@@ -59,14 +63,15 @@
     { weekday: 'long', day: 'numeric', month: 'long', ...(year && { year: 'numeric' }) }));
   const people = n => n === 1 ? t('person1') : t('personN', { n });
   const cost = l => find(l.kind, l.id).price[cur()] * (l.kind === 'ride' ? 1 : l.n);
-  const total = () => basket.reduce((sum, l) => sum + cost(l), 0);
+  const total = (lines = basket) => lines.reduce((sum, l) => sum + cost(l), 0);
   const pieces = () => basket.reduce((sum, l) => sum + (l.kind === 'bag' ? l.n : 1), 0);
-  const whatsapp = text => `https://wa.me/${D.whatsapp}?text=${encodeURIComponent(text)}`;
+  const whatsapp = (text, to = 'bags') => `https://wa.me/${D.whatsapp[to]}?text=${encodeURIComponent(`*${D.messageName}*\n\n${text}`)}`;
 
-  /* The order, as it arrives in WhatsApp */
+  /* An order, as it arrives in WhatsApp */
   const line = (key, value) => `${t(key)}${lang === 'fr' ? NB : ''}: ${value}`;
-  const message = () => {
-    const parts = basket.map((l, i) => {
+  const linesOf = o => basket.filter(ORDER[o]);
+  const message = o => {
+    const parts = linesOf(o).map((l, i) => {
       const x = find(l.kind, l.id), one = money(x.price[cur()]), sum = `${l.n > 1 ? `${l.n} x ${one} = ` : ''}${money(cost(l))}`;
       if (l.kind === 'bag') return [`*${i + 1}. ${say(x.name)}* (${t('msgBag')})`, line('msgQuantity', l.n), line('msgPrice', sum)];
       return [
@@ -78,18 +83,20 @@
         line('msgPrice', l.kind === 'ride' ? `${one} ${t('perCar')}` : sum)
       ];
     });
-    const bags = basket.some(l => l.kind === 'bag');
+    const bags = o === 'bags';
     return [
-      t('msgOrder'),
+      t(bags ? 'msgOrder' : 'msgBook'),
       line('msgName', wrote('who')),
       ...parts.map(p => p.join('\n')),
-      `*${line('total', money(total()))}*` + (bags ? `\n${t('msgShipping')}` : ''),
+      `*${line('total', money(total(linesOf(o))))}*` + (bags ? `\n${t('msgShipping')}` : ''),
       bags && line('msgAddress', wrote('address'))
     ].filter(Boolean).join('\n\n').replace(/\u00a0/g, ' ');
   };
 
   /* Drawing the page */
   const cross = '<svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M5 5l14 14M19 5L5 19"/></svg>';
+  const tick = '<svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12.5l5.5 5.5L20 6.5"/></svg>';
+  const bubble = '<svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3a.5.5 0 0 0 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.4-.3Z"/></svg>';
   const bookButton = (key, name) => `<button type="button" class="pill" data-book="${key}" aria-label="${esc(`${t('book')}: ${name}`)}">${t('book')}</button>`;
 
   // Draws again without losing the keyboard's place.
@@ -147,6 +154,25 @@
     }).join('') + own;
   };
 
+  // One button for each order in the basket. When there are two, each says what it sends.
+  // An order that is already open in WhatsApp gets a tick, until something in it changes.
+  const written = o => JSON.stringify([linesOf(o), wrote('who'), o === 'bags' && wrote('address')]);
+  const drawOrders = () => {
+    const list = Object.keys(ORDER).filter(o => linesOf(o).length), two = list.length > 1;
+    const done = list.filter(o => opened[o] === written(o));
+    $('orders').innerHTML = list.map(o => {
+      const lines = linesOf(o), rides = lines.filter(l => l.kind === 'ride').length, went = done.includes(o);
+      const what = t(o === 'bags' ? 'bags' : !rides ? 'trips' : rides < lines.length ? 'tripsRides' : 'rides');
+      return `<a class="pill solid wide tall${went ? ' went' : ''}" data-order="${o}" data-key="order${o}" href="${whatsapp(message(o), o)}" target="_blank" rel="noopener"${two
+        ? ` aria-label="${esc(`${t('order')}: ${what} ${money(total(lines))}`)}"` : ''}>${went ? tick : bubble}${two
+        ? `<span>${what}</span><span class="num">${big(total(lines))}</span>` : `<span>${t('order')}</span>`}</a>`;
+    }).join('');
+    $('two').hidden = !two;
+    $('sent').hidden = !done.length;
+    $('next').hidden = done.length === list.length;
+    $('clear').hidden = done.length < list.length;
+  };
+
   const drawBasket = () => {
     $('lines').innerHTML = basket.map((l, i) => {
       const x = find(l.kind, l.id), name = say(x.name);
@@ -156,12 +182,12 @@
           ? `${esc(line('from', l.from))}<br>${esc(line('to', l.to))}` : esc(line('msgPlace', l.place))}</span>`;
       return `<li><div>${name}${about}</div><span class="num">${big(cost(l))}</span><button type="button" class="round" data-remove="${i}" aria-label="${esc(t('remove', { name }))}">${cross}</button></li>`;
     }).join('');
-    const bags = basket.some(l => l.kind === 'bag'), n = pieces();
+    const bags = basket.some(ORDER.bags), n = pieces();
     $('lines').hidden = $('checkout').hidden = !basket.length;
     $('empty').hidden = basket.length > 0;
     $('shipping').hidden = $('addressLine').hidden = !bags;
     $('total').innerHTML = big(total());
-    $('order').href = whatsapp(message());
+    drawOrders();
     $('count').textContent = n || '';
     $('fab').setAttribute('aria-label', t('basketCount', { n }));
     $('told').textContent = n ? t('basketCount', { n }) : '';
@@ -333,8 +359,7 @@
   };
 
   const saved = () => {
-    memory('localStorage', 'ml-basket', basket);
-    $('sent').hidden = true;
+    memory('localStorage', 'ml-basket', inOrder(basket));
     redraw(drawBasket);
     again($('fab'), 'bump');
   };
@@ -400,7 +425,7 @@
     else if (d.view) showPicture(at + Number(d.view));
     else if ('close' in d) b.closest('dialog').close();
     else if (b.id === 'fab') $('basket').showModal();
-    else if (b.id === 'clear') { basket = []; saved(); }
+    else if (b.id === 'clear') { basket = []; opened = {}; memory('sessionStorage', 'ml-opened', opened); saved(); }
   });
 
   // A press beside the basket closes it.
@@ -415,21 +440,18 @@
     all(`[data-you="${key}"]`).forEach(i => { if (i !== e.target) i.value = you[key]; });
     memory('sessionStorage', 'ml-you', you);
     Object.values(panels).forEach(p => p.mark());
-    $('order').href = whatsapp(message());
+    drawOrders();
     $('warn').textContent = '';
   });
-  $('order').addEventListener('click', e => {
-    const lost = !wrote('who') ? ['who', 'needWho']
-      : !$('addressLine').hidden && !wrote('address') ? ['address', 'needAddress'] : null;
-    if (lost) {
-      e.preventDefault();
-      $('warn').textContent = t(lost[1]);
-      $(lost[0]).focus();
-      return;
-    }
-    $('warn').textContent = '';
-    $('order').href = whatsapp(message());
-    setTimeout(() => { $('sent').hidden = false; }, 700);
+  $('orders').addEventListener('click', e => {
+    const o = e.target.closest('[data-order]')?.dataset.order;
+    if (!o) return;
+    const lost = !wrote('who') ? ['who', 'needWho'] : o === 'bags' && !wrote('address') ? ['address', 'needAddress'] : null;
+    $('warn').textContent = lost ? t(lost[1]) : '';
+    if (lost) { e.preventDefault(); $(lost[0]).focus(); return; }
+    opened[o] = written(o);
+    memory('sessionStorage', 'ml-opened', opened);
+    setTimeout(() => redraw(drawOrders), 700); // when WhatsApp is already open
   });
 
   /* A review goes to WhatsApp too. The shop then writes it in data.js. */
