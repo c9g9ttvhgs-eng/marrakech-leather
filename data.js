@@ -21,7 +21,7 @@ window.SHOP = {
   // takes both gets two buttons and sends two messages.
   whatsapp: {
     bags: '212617233240', // also questions and reviews
-    trips: '212617233240' // excursions, packages and transport
+    trips: '212684249704' // excursions, packages and transport
   },
   phone: '+212 617 233 240', // the number shown at the foot of the page
   map: 'https://maps.app.goo.gl/QsNMcAPnP3YWEUnH9',
