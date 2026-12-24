@@ -70,7 +70,7 @@
       ];
       return [
         `*${i + 1}. ${say(x.name)}*${l.kind === 'pack' ? ` (${t('msgPackage')})` : ''}`,
-        `${t('msgDay')}: ${longDay(l.day, true)}`,
+        `${t(x.trips ? 'msgFirstDay' : 'msgDay')}: ${longDay(l.day, true)}`,
         `${t('msgHour')}: ${l.hour}`,
         `${t('msgPeople')}: ${l.n}`,
         `${t(x.place === 'to' ? 'msgDropoff' : 'msgPickup')}: ${l.place || t('msgLater')}`,
@@ -405,6 +405,9 @@
     if (from !== null && Math.abs(e.clientX - from) > 45) showPicture(at + (e.clientX < from ? 1 : -1));
     from = null;
   });
+
+  // Safari shows a button as pressed only when the page listens for touches.
+  document.addEventListener('touchstart', () => {}, { passive: true });
 
   drawAll();
 })();

@@ -76,7 +76,7 @@ window.TEXTS = {
     credits: 'Photo credits', creditsText: 'From Flickr, cropped, under the licence',
 
     msgOrder: 'Hello Marrakech Leather, I would like to order:',
-    msgDay: 'Day', msgHour: 'Hour', msgPeople: 'People', msgPickup: 'Pick-up', msgDropoff: 'Drop-off',
+    msgDay: 'Day', msgFirstDay: 'Day of the first trip', msgHour: 'Hour', msgPeople: 'People', msgPickup: 'Pick-up', msgDropoff: 'Drop-off',
     msgLater: 'I will tell you here', msgPrice: 'Price', msgQuantity: 'Quantity', msgBag: 'bag',
     msgPackage: 'package', msgShipping: 'Shipping is not included.', msgName: 'Name', msgAddress: 'Ship to',
     msgCustom: 'Hello Marrakech Leather, I want to customize a bag.',
@@ -160,7 +160,7 @@ window.TEXTS = {
     credits: 'Crédits photo', creditsText: 'De Flickr, recadrées, sous licence',
 
     msgOrder: 'Bonjour Marrakech Leather, je voudrais commander :',
-    msgDay: 'Jour', msgHour: 'Heure', msgPeople: 'Personnes', msgPickup: 'Prise en charge', msgDropoff: 'Destination',
+    msgDay: 'Jour', msgFirstDay: 'Jour de la première excursion', msgHour: 'Heure', msgPeople: 'Personnes', msgPickup: 'Prise en charge', msgDropoff: 'Destination',
     msgLater: 'je vous le dis ici', msgPrice: 'Prix', msgQuantity: 'Quantité', msgBag: 'sac',
     msgPackage: 'formule', msgShipping: 'La livraison n’est pas comprise.', msgName: 'Nom', msgAddress: 'Livrer à',
     msgCustom: 'Bonjour Marrakech Leather, je voudrais personnaliser un sac.',
@@ -244,7 +244,7 @@ window.TEXTS = {
     credits: 'Créditos de las fotos', creditsText: 'De Flickr, recortadas, con licencia',
 
     msgOrder: 'Hola Marrakech Leather, quiero pedir:',
-    msgDay: 'Día', msgHour: 'Hora', msgPeople: 'Personas', msgPickup: 'Recogida', msgDropoff: 'Destino',
+    msgDay: 'Día', msgFirstDay: 'Día de la primera excursión', msgHour: 'Hora', msgPeople: 'Personas', msgPickup: 'Recogida', msgDropoff: 'Destino',
     msgLater: 'te lo digo aquí', msgPrice: 'Precio', msgQuantity: 'Cantidad', msgBag: 'bolso',
     msgPackage: 'paquete', msgShipping: 'El envío no está incluido.', msgName: 'Nombre', msgAddress: 'Enviar a',
     msgCustom: 'Hola Marrakech Leather, quiero personalizar un bolso.',
