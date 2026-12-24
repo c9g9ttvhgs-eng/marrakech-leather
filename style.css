@@ -7,14 +7,16 @@
   --bg:#f6f0e9;--ink:#19110b;--mut:#655a51;--line:#c9ae8c;--soft:#ece0cf;--red:#a8361e;
   --disp:"Aref Ruqaa","Palatino Linotype",Palatino,serif;
   --side:40px;--gap:28px;
+  --pinned:94px; /* the room that the name of a part takes at the top of the window */
   --sit:.26em; /* the letters of Aref Ruqaa sit low: this lifts them to the middle of a button */
 }
 *{box-sizing:border-box}
-html{scroll-padding-top:104px;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+html{scroll-padding-bottom:106px;scrollbar-gutter:stable;-webkit-text-size-adjust:100%;text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 18px/1.5 Jost,"Century Gothic",Futura,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:var(--disp);font-weight:400;margin:0;overflow-wrap:break-word}
 h2{font-size:40px;line-height:1.1}
-h2:focus{outline:0}
+h3{font-size:36px;line-height:1.1}
+h2:focus,h3:focus{outline:0}
 p,ul,figure,fieldset{margin:0;padding:0}
 ul{list-style:none}
 img,video{display:block;max-width:100%}
@@ -59,9 +61,6 @@ a,button,select,label,summary{touch-action:manipulation} /* quick taps never zoo
 .tools button{min-width:36px;min-height:44px;padding:0 6px;border:0;background:none;font-size:17px;line-height:1}
 .tools [aria-pressed=true]{color:var(--red);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:7px}
 .sep{width:1px;height:20px;margin:0 8px;background:var(--line)}
-.bagcount{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-width:44px;min-height:44px;margin-left:8px;text-decoration:none;font-size:17px;line-height:1}
-.bagcount.bump svg{animation:bump .5s}
-@keyframes bump{40%{transform:translateY(-6px)}}
 
 /* Opening */
 .hero{max-width:1280px;margin:0 auto;padding:48px var(--side) 0;text-align:center}
@@ -72,20 +71,26 @@ h1 span{display:block}
 .frame{margin-top:50px;padding:12px;border:1px solid var(--line)}
 .frame img{width:100%;height:clamp(240px,33vw,424px);object-fit:cover;object-position:50% 38%}
 
-/* Parts of the page */
-.part{max-width:1280px;margin:0 auto;padding:clamp(56px,6.4vw,82px) var(--side) 0}
-.part>h2{margin-bottom:46px;font-size:clamp(38px,4.4vw,54px);line-height:1.08;text-align:center;text-wrap:balance}
+/* Parts of the page. The name of a part stays at the top until the next name pushes it away.
+   On a wide screen it takes the place of the shop's name in the head. */
+main :is(a,button,input,select,textarea,summary,h3,[data-p]){scroll-margin-top:var(--pinned)} /* never brought into view under that name */
+main>section::after{content:"";display:block;height:clamp(64px,7vw,96px)} /* inside the part, so its name stays to the very end */
+.part{max-width:1280px;margin:0 auto;padding:0 var(--side)}
+.name{position:sticky;top:0;z-index:6;display:grid;place-items:center;width:max-content;min-width:300px;height:72px;margin:0 auto;padding:0 20px var(--sit);background:var(--bg);font-size:42px;line-height:1;white-space:nowrap}
+.top:has(.brand:focus-visible){z-index:7}
+.lead{margin:10px 0 46px;color:var(--mut);font-size:20px;text-align:center;text-wrap:balance}
 .row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:52px 0;margin:0 calc(var(--gap)*-1)}
 .row>*{min-width:0;padding:0 var(--gap);border-left:1px solid var(--line)}
 .row>:first-child{border-left-color:transparent}
+.narrow>:not(.name){max-width:820px;margin-inline:auto}
+#faq,.review,.place{margin-top:34px}
 .ledger li{display:flex;align-items:center;gap:16px;border-top:1px solid var(--line)}
 
 /* Excursions */
-.trips article,.pairbags article{text-wrap:balance}
-.trips article{display:flex;flex-direction:column;align-items:center;text-align:center}
-.trips article:nth-child(3n+1){border-left-color:transparent}
+.row>article{display:flex;flex-direction:column;align-items:center;text-align:center;text-wrap:balance}
+.row>article:nth-child(3n+1){border-left-color:transparent}
+article h3{margin:18px 0 12px}
 .trips img{width:100%;height:auto;aspect-ratio:6/5;object-fit:cover}
-h3{font-size:36px;line-height:1.1;margin:18px 0 12px}
 .price{font-size:58px;white-space:nowrap}
 .trips .price{margin:auto 0 14px;padding-top:14px}
 .trips .per{margin-bottom:20px}
@@ -93,26 +98,34 @@ h3{font-size:36px;line-height:1.1;margin:18px 0 12px}
 /* Packages */
 .packs{grid-template-columns:minmax(0,1fr) minmax(0,2fr)}
 .packs>img{width:100%;height:100%;min-height:360px;object-fit:cover}
-.packs h2{margin-bottom:30px;font-size:clamp(38px,4.4vw,54px);line-height:1.08;text-wrap:balance}
-.packs li{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px 28px;padding:24px 0}
+.packs li{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px 28px;padding:32px 0}
 .packs li:last-child{border-bottom:1px solid var(--line)}
-.packs h3{margin:0 0 8px}
+.packs h3{margin-bottom:8px}
 .packs .cost{text-align:right}
 .packs .cost .price{margin-bottom:10px}
 
-/* Booking and transport */
+/* Booking */
 .band{padding:44px 0 48px;border:solid var(--line);border-width:1px 0}
-.month{display:flex;align-items:center;justify-content:space-between;margin:18px 0 8px}
+.row+.band{margin-top:58px}
+.side[data-p]{display:flex;flex-direction:column;gap:12px}
+.side img{flex:1 1 0;width:100%;height:0;object-fit:cover}
+.when,.form{display:flex;flex-direction:column;gap:26px}
+.when h3{margin-top:-5px}
+.moved{animation:arrive .7s}
+@keyframes arrive{from{color:var(--red);transform:translateX(-10px)}}
+.label,.line span{color:var(--mut)}
+.label{margin-bottom:10px}
+.lost>.label,.lost>span{color:var(--red)}
+.lost input{border-color:var(--red)}
+.month{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
 .days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px 0;align-content:start;justify-items:center;min-height:337px}
 .days span{padding-bottom:8px;font-size:15px;color:var(--mut)}
 .days button{width:44px;max-width:100%;aspect-ratio:1;padding:0 0 var(--sit);border:0;border-radius:50%;background:none;font:400 22px/1 var(--disp);transition:background-color .2s,color .2s}
 .days button[disabled]{color:var(--mut);opacity:.45;cursor:default}
 .days button.full{opacity:1;text-decoration:line-through;text-decoration-thickness:1px}
 .days button[aria-pressed=true]{background:var(--red);color:#fff}
-#fullNote{margin-top:14px}
+.days+.small{margin-top:10px}
 @media(hover:hover){.days button:not([disabled],[aria-pressed=true]):hover{background:var(--soft)}}
-.choices{display:flex;flex-direction:column;gap:30px}
-.label{margin-bottom:12px}
 .hours{display:flex;flex-wrap:wrap;gap:10px}
 .hours .pill,.clock{padding:0 18px var(--sit);font:400 23px/1 var(--disp)}
 .clock{-webkit-appearance:none;appearance:none;min-width:132px;padding-right:44px;text-align:left;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2319110b' stroke-width='1.4'%3E%3Cpath d='M5 9l7 7 7-7'/%3E%3C/svg%3E") right 16px center/18px no-repeat}
@@ -126,33 +139,54 @@ h3{font-size:36px;line-height:1.1;margin:18px 0 12px}
 .line textarea{resize:vertical}
 .line ::placeholder{color:var(--mut);opacity:.75}
 .line input:focus,.line textarea:focus{outline:0;border-color:var(--red);box-shadow:0 1px 0 var(--red)}
-.sum{margin-top:auto}
-.big{font-size:clamp(68px,7.2vw,92px);white-space:nowrap}
-.sum .big{margin-bottom:36px}
+.sum{margin-top:auto;container-type:inline-size}
+.big{font-size:clamp(56px,25cqw,92px);white-space:nowrap}
 .warn{color:var(--red)}
 .warn:empty{display:none}
-#rides>p{margin:14px 0 16px}
-#rideList li{flex-wrap:wrap;justify-content:flex-end;gap:4px 16px;padding:15px 0}
-#rideList span:first-child{flex:1 1 7.2em}
-#rideList .num{padding-bottom:var(--sit);font-size:32px;white-space:nowrap}
-#rideList .pill{min-height:44px;padding:0 20px;font-size:16px}
-#bookName.moved{animation:arrive .7s}
-@keyframes arrive{from{color:var(--red);transform:translateX(-10px)}}
 
-/* Bags and basket */
-.shopping{grid-template-columns:minmax(0,2fr) minmax(0,1fr)}
-.shopping>.pairbags{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:52px 0;align-content:start;padding:0}
-.pairbags article{display:flex;flex-direction:column;align-items:center;min-width:0;padding:0 var(--gap);text-align:center}
-.pairbags article:nth-child(even){border-left:1px solid var(--line)}
+/* Transport */
+#rideList{container-type:inline-size}
+#rideList li{flex-wrap:wrap;justify-content:flex-end;gap:4px 14px;padding:17px 0}
+#rideList li:first-child{border-top:0;padding-top:0}
+#rideList span:first-child{flex:1 1 6.6em}
+#rideList .num{padding-bottom:var(--sit);font-size:32px;white-space:nowrap}
+#rideList .pill{min-height:44px;padding:0 18px;font-size:16px}
+#rideList [aria-current=true]>span:first-child{color:var(--red)}
+@container (max-width:340px){ /* little room: the name on its own line, in every row */
+  #rideList li{justify-content:space-between}
+  #rideList li>span:first-child{flex-basis:100%}
+}
+
+/* Bags */
 .shot{width:100%;height:322px;background:var(--soft)}
+.shot.own{height:384px} /* as tall as a photo with its small ones */
 .shot img{width:100%;height:100%;object-fit:cover}
 .shot img.cut{padding:26px;object-fit:contain}
-.thumbs{display:flex;gap:8px;margin-top:10px}
-.thumbs button{width:52px;height:52px;padding:0;border:1px solid var(--line);background:var(--soft);transition:border-color .2s}
+.thumbs{display:flex;justify-content:center;gap:8px;width:100%;margin-top:10px}
+.thumbs button{flex:0 1 52px;aspect-ratio:1;padding:0;border:1px solid var(--line);background:var(--soft);transition:border-color .2s}
 .thumbs button[aria-pressed=true]{border-color:var(--ink)}
 .thumbs img{width:100%;height:100%;object-fit:cover}
-.pairbags .price{margin:14px 0 30px}
-#basket h2{margin:-6px 0 26px}
+.bags .price{margin:14px 0 30px}
+.bags .pill{margin-top:auto}
+.own~p{margin-bottom:28px}
+
+/* The basket: a circle that never leaves the page, and the sheet it opens */
+.fab{position:fixed;right:24px;bottom:24px;z-index:8;display:grid;place-items:center;width:68px;height:68px;padding:0;border:0;border-radius:50%;background:var(--ink);color:var(--bg);box-shadow:0 0 0 2px var(--bg),0 8px 26px rgba(25,17,11,.32);transition:background-color .2s}
+.fab span{position:absolute;right:-5px;top:-5px;min-width:28px;height:28px;padding:0 5px;border:2px solid var(--bg);border-radius:999px;background:var(--red);color:#fff;font-size:15px;font-weight:500;line-height:24px;text-align:center}
+.fab span:empty{display:none}
+.fab:active{background:var(--red)}
+@media(hover:hover){.fab:hover{background:var(--red)}}
+.fab.bump{animation:bump .5s}
+@keyframes bump{40%{transform:scale(1.16)}}
+html:has(dialog[open]){overflow:hidden}
+#basket{width:min(480px,100%);height:100%;max-width:none;max-height:none;margin:0 0 0 auto;padding:0;border:0;background:var(--bg);color:var(--ink);overscroll-behavior:contain}
+#basket[open]{animation:come .3s ease-out}
+@keyframes come{from{transform:translateX(100%)}}
+#basket::backdrop{background:rgba(25,17,11,.5)}
+.sheet{padding:0 32px 40px}
+.head{position:sticky;top:0;z-index:1;display:flex;align-items:center;justify-content:space-between;height:84px;margin-bottom:10px;background:var(--bg)}
+.head h2{padding-bottom:var(--sit);line-height:1}
+.head .round{margin-right:-10px}
 #lines li{align-items:flex-start;padding:16px 0}
 #lines li:last-child{border-bottom:1px solid var(--line)}
 #lines div{flex:1;min-width:0;overflow-wrap:break-word}
@@ -161,32 +195,26 @@ h3{font-size:36px;line-height:1.1;margin:18px 0 12px}
 #lines .few{display:flex;align-items:center;gap:14px;margin-top:8px}
 .few .round{border:1px solid var(--line);font-size:20px;line-height:1}
 @media(hover:hover){.few .round:hover{border-color:var(--ink)}}
-#empty{padding-top:18px;border-top:1px solid var(--line)}
-#checkout{display:grid;gap:18px;padding-top:26px}
+#empty{display:grid;gap:12px;padding-top:18px;border-top:1px solid var(--line)}
+#empty p{margin-bottom:12px}
+#checkout{display:grid;gap:18px;padding-top:26px;container-type:inline-size}
 #checkout .big{margin:-14px 0 8px}
 #sent{padding:16px 18px 8px;border:1px solid var(--line)}
 #clear{display:block}
-.custom{display:flex;align-items:center;justify-content:space-between;gap:20px 40px;margin-top:56px;padding:26px 0;border:solid var(--line);border-width:1px 0}
-.custom p{max-width:72ch}
-.custom .pill{flex:none}
 
 /* Pictures */
-.head{display:flex;align-items:end;justify-content:space-between;gap:24px;padding-bottom:30px}
-.head h2{margin:0;font-size:clamp(38px,4.4vw,54px);line-height:1.08;text-align:left;text-wrap:balance}
-.arrows{display:flex;gap:10px;flex:none}
-.arrows .pill{width:48px;padding:0}
 .strip{--edge:max(var(--side),calc((100% - 1200px)/2));display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 var(--edge);padding:4px var(--edge) 10px;scrollbar-width:none}
 .strip::-webkit-scrollbar{display:none}
-.strip figure{flex:none;scroll-snap-align:start}
+.strip figure{flex:none;width:min-content;scroll-snap-align:start}
 .strip button{position:relative;display:block;padding:0;border:0;background:var(--soft)}
 .strip img,.strip video{width:auto;height:clamp(300px,34vw,430px);max-width:min(82vw,700px);object-fit:cover}
 .strip figcaption{margin-top:10px;font-size:16px;color:var(--mut)}
 .strip .go{position:absolute;inset:0;display:grid;place-items:center;color:#fff}
 .strip .go svg{width:72px;height:72px;border:1px solid #fff;border-radius:50%;background:rgba(25,17,11,.45)}
+.arrows{display:flex;justify-content:center;gap:10px;margin-top:20px}
+.arrows .pill{width:48px;padding:0}
 
 /* Questions and reviews */
-.talk{grid-template-columns:repeat(2,minmax(0,1fr))}
-.talk h2{margin-bottom:26px}
 #faq details{border-top:1px solid var(--line)}
 #faq details:last-child{border-bottom:1px solid var(--line)}
 #faq summary{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:60px;padding:10px 0;cursor:pointer;list-style:none}
@@ -194,10 +222,8 @@ h3{font-size:36px;line-height:1.1;margin:18px 0 12px}
 #faq summary::after{content:"";flex:none;width:17px;height:17px;background:linear-gradient(var(--ink),var(--ink)) center/100% 1px no-repeat,linear-gradient(var(--ink),var(--ink)) center/1px 100% no-repeat;transition:transform .25s}
 #faq details[open] summary::after{transform:rotate(45deg)}
 #faq p{padding:0 38px 20px 0;color:var(--mut)}
-#reviews{display:flex;flex-direction:column;align-items:flex-start;gap:22px}
-#reviews h2{margin-bottom:4px}
-#reviews .line{width:100%}
-#reviewList{width:100%}
+.review{display:flex;flex-direction:column;align-items:flex-start;gap:22px}
+.review .line,#reviewList{width:100%}
 #reviewList blockquote{margin:0;padding:18px 0;border-top:1px solid var(--line)}
 #reviewList blockquote p:first-child{color:var(--red);letter-spacing:3px}
 .stars{border:0;display:flex;flex-wrap:wrap}
@@ -218,16 +244,11 @@ h3{font-size:36px;line-height:1.1;margin:18px 0 12px}
 .map .pill{position:absolute;left:50%;bottom:20px;transform:translateX(-50%);white-space:nowrap}
 
 /* Foot */
-footer{display:grid;justify-items:center;gap:18px;margin-top:clamp(56px,6.4vw,82px);padding:40px var(--side) 48px;border-top:1px solid var(--line);text-align:center}
+footer{display:grid;justify-items:center;gap:18px;padding:40px var(--side) 48px;border-top:1px solid var(--line);text-align:center}
 footer nav{display:flex;flex-wrap:wrap;justify-content:center;gap:0 28px}
 footer nav a,#phone{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;text-decoration:none}
 footer details{max-width:70ch}
 footer summary{min-height:44px;padding:9px 0;cursor:pointer}
-
-/* What is in the basket, always within reach */
-.bar{position:fixed;right:20px;bottom:20px;z-index:6;display:flex;align-items:center;gap:20px;padding:10px 10px 10px 24px;border:1px solid var(--line);border-radius:999px;background:var(--bg);box-shadow:0 8px 30px rgba(25,17,11,.16);transform:translateY(160%);visibility:hidden;transition:transform .35s,visibility .35s}
-.bar.on{transform:none;visibility:visible}
-.bar .pill{flex:none}
 
 /* One picture, large */
 #view{width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:var(--ink);color:var(--bg)}
@@ -241,18 +262,21 @@ footer summary{min-height:44px;padding:9px 0;cursor:pointer}
 
 /* Middle widths: a tablet, or a window beside another */
 @media(max-width:1099px){
-  html{scroll-padding-top:20px}
-  :root{--side:28px;--gap:18px}
+  :root{--side:28px;--gap:18px;--pinned:80px}
   .top{position:static;grid-template-columns:auto auto;justify-content:space-between}
   .brand{order:-1;grid-column:1/-1;justify-self:center}
-  h3{font-size:clamp(26px,3.6vw,36px)}
-  .trips .price{font-size:clamp(42px,6vw,58px)}
-  .booking,.shopping{grid-template-columns:repeat(2,minmax(0,1fr))}
-  #rides,#basket{grid-column:1/-1;border-left-color:transparent}
-  .shopping>.pairbags{grid-column:1/-1;border-left:0}
-  #checkout{max-width:560px}
-  .place{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .place>.map{grid-column:1/-1;border-left-color:transparent}
+  .name{width:auto;min-width:0;height:61px;margin:0 calc(var(--side)*-1);border-bottom:1px solid var(--line);font-size:clamp(25px,8vw,36px)}
+  #pictures .name{margin:0}
+  .lead{margin:22px 0 36px}
+  article h3{font-size:clamp(26px,3.6vw,36px)}
+  .trips .price,.bags .price{font-size:clamp(42px,6vw,58px)}
+  .packs li{display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px;padding:24px 0}
+  .packs li>div:first-child{flex:1 0 100%}
+  .packs .cost{text-align:left}
+  .panel,.place{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .panel>.side[data-p]{display:none}
+  .panel>#rideList,.place>.map{grid-column:1/-1}
+  .panel>.when,.place>.map{border-left-color:transparent}
   .map img{height:380px}
 }
 
@@ -260,30 +284,29 @@ footer summary{min-height:44px;padding:9px 0;cursor:pointer}
 @media(max-width:699px){
   :root{--side:20px}
   .top{grid-template-columns:minmax(0,1fr);justify-items:center;padding:14px 12px 10px}
-  .part>h2{margin-bottom:32px}
-  .row,.packs,.booking,.shopping,.talk,.place{grid-template-columns:minmax(0,1fr);margin:0;row-gap:56px}
-  .row>*,.row>:first-child,.place>.map{padding:0;border-left:0}
-  .shopping>.pairbags{grid-template-columns:minmax(0,1fr);row-gap:56px}
-  .pairbags article,.pairbags article:nth-child(even){padding:0;border-left:0}
+  .row,.packs,.panel,.place{grid-template-columns:minmax(0,1fr);margin-inline:0;row-gap:56px}
+  .row>*{padding:0;border-left:0}
   .frame{margin-top:48px}
-  h3,.trips .price{font-size:36px}
-  .price,.trips .price{font-size:58px}
-  .packs{row-gap:28px}
+  article h3{font-size:36px}
+  .trips .price,.bags .price{font-size:58px}
+  .packs{row-gap:14px}
   .packs>img{min-height:0;aspect-ratio:4/3}
-  .packs li{display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px}
-  .packs li>div:first-child{flex:1 0 100%}
-  .packs .cost{text-align:left}
-  .booking{row-gap:40px}
-  .custom{flex-direction:column;align-items:flex-start;margin-top:48px}
-  #pictures{display:flex;flex-direction:column}
-  .head{display:contents}
-  .head h2{padding:clamp(56px,6.4vw,82px) var(--side) 26px}
-  .arrows{order:2;justify-content:center;margin-top:18px}
+  .packs li:first-child{border-top:0}
+  .panel{row-gap:34px}
+  /* Transport first asks from where to where, then the day */
+  [data-panel=ride]{row-gap:26px}
+  [data-panel=ride]>.when,[data-panel=ride]>.form{display:contents}
+  [data-panel=ride] h3{margin-top:12px}
+  [data-panel=ride] .line{order:1}
+  [data-panel=ride] :is([data-p=day],[data-p=hour]){order:2}
+  [data-panel=ride]>.form>:not(.line){order:3}
+  .shot.own{height:322px}
   .strip img,.strip video{height:340px}
   .place>img,.map{min-height:0}
   .map img{height:320px}
-  #bookAdd,[data-bag]{scroll-margin-bottom:104px} /* clear of the bar below */
-  .bar{left:12px;right:12px;bottom:12px;justify-content:space-between;gap:10px;padding-left:22px}
+  .fab{right:16px;bottom:16px;width:64px;height:64px}
+  .sheet{padding:0 var(--side) 40px}
+  .head{height:72px}
   #view[open]{grid-template-columns:1fr 1fr;grid-template-rows:minmax(0,1fr) auto}
   #view figure{grid-column:1/-1;grid-row:1;padding:60px 0 0}
   #view .round[data-view]{justify-self:center;margin:6px 0 14px}

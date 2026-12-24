@@ -19,10 +19,10 @@
 <script src="texts.js" defer></script>
 <script src="app.js" defer></script>
 </head>
-<body>
+<body id="top">
 <a class="skip" href="#trips" data-t="skip">Skip to the excursions</a>
 
-<header class="top" id="top">
+<header class="top">
   <nav data-al="main" aria-label="Main">
     <a href="#trips" data-t="trips">Excursions</a>
     <a href="#rides" data-t="rides">Transport</a>
@@ -37,9 +37,6 @@
     <div role="group" data-al="currency" aria-label="Currency">
       <button type="button" data-cur="EUR" aria-label="Euro">€</button><button type="button" data-cur="USD" aria-label="US dollar">$</button><button type="button" data-cur="GBP" aria-label="Pound sterling">£</button><button type="button" data-cur="MAD" aria-label="Moroccan dirham">MAD</button>
     </div>
-    <a class="bagcount" href="#basket" id="count" aria-label="Basket">
-      <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M5 8h14l-1 13H6L5 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span></span>
-    </a>
   </div>
 </header>
 
@@ -54,101 +51,49 @@
 </section>
 
 <section class="part" id="trips">
-  <h2 data-t="tripsTitle">Where do you want to go?</h2>
+  <h2 class="name" data-t="trips">Excursions</h2>
+  <p class="lead" data-t="tripsLead">Where do you want to go?</p>
   <div class="row trips" id="tripList"></div>
+  <div class="band"><div class="row panel" data-panel="trip"><div class="side" data-p="photos"></div></div></div>
 </section>
 
 <section class="part" id="packs">
+  <h2 class="name" data-t="packs">Packages</h2>
+  <p class="lead" data-t="packsLead">Several things in one price.</p>
   <div class="row packs">
     <img src="img/trips/evening.webp" width="900" height="900" loading="lazy" data-alt="eveningAlt" alt="A line of camels against an orange evening sky">
-    <div>
-      <h2 data-t="packsTitle">Several things in one price</h2>
-      <ul class="ledger" id="packList"></ul>
-    </div>
+    <ul class="ledger" id="packList"></ul>
   </div>
+  <div class="band" hidden><div class="row panel" data-panel="pack"><div class="side" data-p="photos"></div></div></div>
 </section>
 
-<section class="part">
-  <div class="band"><div class="row booking">
-    <div id="book">
-      <h2 id="bookName" tabindex="-1">Agafay Desert</h2>
-      <div class="month">
-        <button type="button" class="round" data-month="-1" data-al="monthBefore" aria-label="Month before"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M15 5l-7 7 7 7"/></svg></button>
-        <span id="monthName" aria-live="polite"></span>
-        <button type="button" class="round" data-month="1" data-al="monthAfter" aria-label="Month after"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M9 5l7 7-7 7"/></svg></button>
-      </div>
-      <div class="days" id="days"></div>
-      <p class="mut small" id="fullNote" data-t="fullNote">Crossed-out days are full.</p>
-    </div>
-    <div class="choices">
-      <p class="mut" id="bookNote" hidden></p>
-      <div>
-        <p class="mut label" id="hourLabel" data-t="hour">Choose an hour</p>
-        <div class="hours" id="hours" role="group" aria-labelledby="hourLabel"></div>
-        <select class="pill clock" id="clock" aria-labelledby="hourLabel" hidden></select>
-      </div>
-      <div>
-        <p class="mut label" data-t="people">People</p>
-        <div class="count"><button type="button" class="pill" data-people="-1" data-al="less" aria-label="One less">−</button><output id="people" class="num">2</output><button type="button" class="pill" data-people="1" data-al="more" aria-label="One more">+</button></div>
-      </div>
-      <label class="line"><span class="mut" id="placeLabel">Where do we pick you up?</span><input id="place" autocomplete="off" placeholder="Hotel or riad"></label>
-      <div class="sum">
-        <p class="mut" id="bookWhen" aria-live="polite">Choose a day and an hour</p>
-        <p class="big num" id="bookTotal"></p>
-        <button type="button" class="pill solid wide" id="bookAdd" data-t="add">Add to basket</button>
-      </div>
-    </div>
-    <div id="rides">
-      <h2 data-t="rides">Transport</h2>
-      <p class="mut" data-t="ridesNote">Price per car, not per person.</p>
-      <ul class="ledger" id="rideList"></ul>
-    </div>
-  </div></div>
+<section class="part" id="rides">
+  <h2 class="name" data-t="rides">Transport</h2>
+  <p class="lead" data-t="ridesLead">Price per car, not per person.</p>
+  <div class="band"><div class="row panel" data-panel="ride"><ul class="side ledger" id="rideList"></ul></div></div>
 </section>
 
 <section class="part" id="bags">
-  <h2 data-t="bagsTitle">Stitched by hand in our shop</h2>
-  <div class="row shopping">
-    <div class="pairbags" id="bagList"></div>
-    <aside id="basket">
-      <h2 id="basketTitle" tabindex="-1" data-t="basket">Your basket</h2>
-      <ul class="ledger" id="lines"></ul>
-      <p class="mut" id="empty" data-t="empty">Nothing here yet. Choose an excursion, a car or a bag.</p>
-      <div id="checkout" hidden>
-        <p class="mut" data-t="total">Total</p>
-        <p class="big num" id="total"></p>
-        <p class="mut small" id="shipping" data-t="shipping">Shipping is not included. We agree it with you on WhatsApp, depending on your country.</p>
-        <label class="line"><span class="mut" data-t="name">Full name</span><input id="who" autocomplete="name"></label>
-        <label class="line" id="addressLine"><span class="mut" data-t="address">Shipping address, city and country</span><input id="address" autocomplete="street-address"></label>
-        <p class="warn" id="warn" role="alert"></p>
-        <a class="pill solid wide tall" id="order" href="https://wa.me/212617233240" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3a.5.5 0 0 0 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.4-.3Z"/></svg><span data-t="order">Order on WhatsApp</span></a>
-        <p class="mut small" data-t="pay">You agree the payment with us on WhatsApp.</p>
-        <p class="small" id="sent" role="status" hidden><span data-t="sent">Your order is written in WhatsApp. Press send there.</span> <button type="button" class="text" id="clear" data-t="clear">Empty the basket</button></p>
-      </div>
-    </aside>
-  </div>
-  <div class="custom">
-    <p data-t="customText">Every hide is different, so no two bags are alike. Want another hide, size or strap? Tell us and we make it by hand, just for you.</p>
-    <a class="pill" id="custom" href="https://wa.me/212617233240" target="_blank" rel="noopener" data-t="customButton">Customize your bag</a>
-  </div>
+  <h2 class="name" data-t="bags">Bags</h2>
+  <p class="lead" data-t="bagsLead">Stitched by hand in our shop.</p>
+  <div class="row bags" id="bagList"></div>
 </section>
 
-<section class="pictures" id="pictures">
-  <div class="part head">
-    <h2 data-t="picturesTitle">On the road and in the shop</h2>
-    <p class="arrows"><button type="button" class="pill" data-strip="-1" data-al="before" aria-label="Previous"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" class="pill" data-strip="1" data-al="after" aria-label="Next"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M9 5l7 7-7 7"/></svg></button></p>
-  </div>
+<section id="pictures">
+  <h2 class="name" data-t="pictures">Pictures</h2>
+  <p class="lead" data-t="picturesLead">On the road and in the shop.</p>
   <div class="strip" id="strip"></div>
+  <p class="arrows"><button type="button" class="pill" data-strip="-1" data-al="before" aria-label="Previous"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" class="pill" data-strip="1" data-al="after" aria-label="Next"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M9 5l7 7-7 7"/></svg></button></p>
 </section>
 
-<section class="part">
-  <div class="row talk">
-  <div id="questions">
-    <h2 data-t="questionsTitle">Questions</h2>
-    <div id="faq"></div>
-  </div>
-  <div id="reviews">
-    <h2 data-t="reviewsTitle">Reviews</h2>
+<section class="part narrow" id="questions">
+  <h2 class="name" data-t="questions">Questions</h2>
+  <div id="faq"></div>
+</section>
+
+<section class="part narrow" id="reviews">
+  <h2 class="name" data-t="reviews">Reviews</h2>
+  <div class="review">
     <div id="reviewList"></div>
     <fieldset class="stars" id="stars"><legend class="mut" data-t="stars">Your stars</legend></fieldset>
     <label class="line"><span class="mut" data-t="howWasIt">How was it?</span><textarea id="reviewText" rows="2"></textarea></label>
@@ -156,14 +101,13 @@
     <p class="warn" id="reviewWarn" role="alert"></p>
     <a class="pill" id="reviewSend" href="https://wa.me/212617233240" target="_blank" rel="noopener" data-t="sendReview">Send it on WhatsApp</a>
   </div>
-  </div>
 </section>
 
 <section class="part" id="shop">
+  <h2 class="name" data-t="shop">The shop</h2>
   <div class="row place">
     <img src="img/shopfront.jpg" width="1000" height="1042" loading="lazy" data-alt="shopAlt" alt="The front of our leather shop, with bags and slippers on display">
     <div>
-      <h2 data-t="shopTitle">From our shop in the medina</h2>
       <p data-t="shopText">Marrakech Leather is a family leather shop in the old medina of Marrakech. We choose every hide ourselves and make each bag by hand, from the first cut to the last stitch.</p>
       <p data-t="shipAll">We ship to every country in the world.</p>
       <p>Fendak el Ghassal, Ben Youssef 418<br>Medina, Marrakech</p>
@@ -190,10 +134,64 @@
   <details class="mut small"><summary data-t="credits">Photo credits</summary><p><span data-t="creditsText">From Flickr, cropped, under the licence</span> <a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener">CC BY 2.0</a>: <span id="credits"></span>.</p></details>
 </footer>
 
-<div class="bar" id="bar" inert><span id="barText" role="status"></span><a class="pill solid" href="#basket" data-t="seeBasket">See basket</a></div>
+<button type="button" class="fab" id="fab" aria-haspopup="dialog" aria-label="Basket"><svg aria-hidden="true" viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3.2 10h17.6M5 10l1.5 9.2c.1.5.5.8 1 .8h9c.5 0 .9-.3 1-.8L19 10M8 10l3.2-6M16 10l-3.2-6M9.3 13.3l.4 3.5M12 13.3v3.5M14.7 13.3l-.4 3.5"/></svg><span id="count"></span></button>
+<p class="skip" id="told" role="status"></p>
+
+<dialog id="basket" aria-labelledby="basketTitle">
+  <div class="sheet">
+    <div class="head"><h2 id="basketTitle" tabindex="-1" data-t="basket">Your basket</h2><button type="button" class="round" data-close data-al="close" aria-label="Close"><svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div>
+    <ul class="ledger" id="lines"></ul>
+    <div id="empty">
+      <p class="mut" data-t="empty">Nothing here yet. Choose an excursion, a car or a bag.</p>
+      <a class="pill" href="#trips" data-close data-t="trips">Excursions</a>
+      <a class="pill" href="#rides" data-close data-t="rides">Transport</a>
+      <a class="pill" href="#bags" data-close data-t="bags">Bags</a>
+    </div>
+    <div id="checkout" hidden>
+      <p class="mut" data-t="total">Total</p>
+      <p class="big num" id="total"></p>
+      <p class="mut small" id="shipping" data-t="shipping">Shipping is not included. We agree it with you on WhatsApp, depending on your country.</p>
+      <label class="line"><span class="mut" data-t="who">Your full name</span><input id="who" data-you="who" autocomplete="name"></label>
+      <label class="line" id="addressLine"><span class="mut" data-t="address">Shipping address, city and country</span><input id="address" data-you="address" autocomplete="street-address"></label>
+      <p class="warn" id="warn" role="alert"></p>
+      <a class="pill solid wide tall" id="order" href="https://wa.me/212617233240" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3a.5.5 0 0 0 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.4-.3Z"/></svg><span data-t="order">Order on WhatsApp</span></a>
+      <p class="mut small" data-t="pay">You agree the payment with us on WhatsApp.</p>
+      <p class="small" id="sent" role="status" hidden><span data-t="sent">Your order is written in WhatsApp. Press send there.</span> <button type="button" class="text" id="clear" data-t="clear">Empty the basket</button></p>
+    </div>
+  </div>
+</dialog>
+
+<!-- One booking panel: a copy goes under the excursions, the packages and the transport -->
+<template id="panel">
+  <div class="when">
+    <h3 data-p="title" tabindex="-1"></h3>
+    <p class="mut" data-p="note" hidden></p>
+    <div data-p="day">
+      <p class="label" data-t="needDay">Choose a day</p>
+      <div class="month"><button type="button" class="round" data-month="-1" data-al="monthBefore" aria-label="Month before"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M15 5l-7 7 7 7"/></svg></button><span data-p="month" aria-live="polite"></span><button type="button" class="round" data-month="1" data-al="monthAfter" aria-label="Month after"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M9 5l7 7-7 7"/></svg></button></div>
+      <div class="days" data-p="days"></div>
+      <p class="mut small" data-p="full" data-t="fullNote">Crossed-out days are full.</p>
+    </div>
+    <div data-p="hour">
+      <p class="label" data-t="needHour">Choose an hour</p>
+      <div class="hours" data-p="hours"></div>
+      <select class="pill clock" data-p="clock" data-al="needHour" aria-label="Choose an hour"></select>
+    </div>
+  </div>
+  <div class="form">
+    <label class="line" data-p="ask0"><span></span><input aria-required="true"></label>
+    <label class="line" data-p="ask1"><span></span><input aria-required="true"></label>
+    <div>
+      <p class="label" data-t="people">People</p>
+      <div class="count"><button type="button" class="pill" data-n="-1" data-al="less" aria-label="One less">−</button><output class="num" data-p="n">2</output><button type="button" class="pill" data-n="1" data-al="more" aria-label="One more">+</button></div>
+    </div>
+    <div class="sum"><p class="mut" data-p="chosen" aria-live="polite"></p><p class="big num" data-p="total"></p></div>
+    <button type="button" class="pill solid wide" data-add data-t="add">Add to basket</button>
+  </div>
+</template>
 
 <dialog id="view" aria-labelledby="viewText">
-  <button type="button" class="round" id="viewClose" data-al="close" aria-label="Close"><svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+  <button type="button" class="round" id="viewClose" data-close data-al="close" aria-label="Close"><svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
   <button type="button" class="round" data-view="-1" data-al="before" aria-label="Previous"><svg aria-hidden="true" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M15 5l-7 7 7 7"/></svg></button>
   <figure><img id="viewImg" alt=""><figcaption id="viewText"></figcaption></figure>
   <button type="button" class="round" data-view="1" data-al="after" aria-label="Next"><svg aria-hidden="true" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M9 5l7 7-7 7"/></svg></button>

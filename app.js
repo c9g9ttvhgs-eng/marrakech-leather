@@ -6,6 +6,9 @@
   const LOCALE = { en: 'en-GB', fr: 'fr-FR', es: 'es-ES' };
   const SIGN = { EUR: '€', USD: '$', GBP: '£', MAD: 'MAD' };
   const LIST = { trip: D.trips, pack: D.packages, ride: D.rides, bag: D.bags };
+  // What the visitor must write before a booking goes in the basket.
+  const ASK = { trip: ['place', 'who'], pack: ['place', 'who'], ride: ['from', 'to'] };
+  const NEED = { place: 'needPlace', who: 'needWho', from: 'needFrom', to: 'needTo' };
   const NB = '\u00a0';
   const calm = matchMedia('(prefers-reduced-motion:reduce)');
 
@@ -37,10 +40,11 @@
   let lang = oneOf(Object.keys(T), asked.get('lang'), memory('localStorage', 'ml-lang'),
     ...(navigator.languages || []).map(l => l.slice(0, 2))) || 'en';
   let picked = oneOf(Object.keys(SIGN), asked.get('cur'), memory('localStorage', 'ml-cur'));
-  let now = { kind: 'trip', id: D.trips[0].id, day: '', hour: '', n: 2, place: '' };
-  let month = dayOf(first.slice(0, 8) + '01');
-  let basket = [].concat(memory('localStorage', 'ml-basket') || [])
-    .filter(l => l && find(l.kind, l.id) && l.n > 0 && (l.kind === 'bag' || l.day >= first));
+  const you = memory('sessionStorage', 'ml-you') || {}; // what they write, kept until the tab is closed
+  const wrote = key => (you[key] || '').trim();
+  const whole = l => l && find(l.kind, l.id) && l.n > 0
+    && (l.kind === 'bag' || (l.day >= first && ASK[l.kind].every(k => k === 'who' || l[k])));
+  let basket = [].concat(memory('localStorage', 'ml-basket') || []).filter(whole);
   const shown = {}; // the photo on view for each bag
 
   /* Words, days and money in the visitor's language */
@@ -60,30 +64,28 @@
   const whatsapp = text => `https://wa.me/${D.whatsapp}?text=${encodeURIComponent(text)}`;
 
   /* The order, as it arrives in WhatsApp */
+  const line = (key, value) => `${t(key)}${lang === 'fr' ? NB : ''}: ${value}`;
   const message = () => {
     const parts = basket.map((l, i) => {
-      const x = find(l.kind, l.id), one = money(x.price[cur()]);
-      if (l.kind === 'bag') return [
-        `*${i + 1}. ${say(x.name)}* (${t('msgBag')})`,
-        `${t('msgQuantity')}: ${l.n}`,
-        `${t('msgPrice')}: ${l.n > 1 ? `${l.n} x ${one} = ` : ''}${money(cost(l))}`
-      ];
+      const x = find(l.kind, l.id), one = money(x.price[cur()]), sum = `${l.n > 1 ? `${l.n} x ${one} = ` : ''}${money(cost(l))}`;
+      if (l.kind === 'bag') return [`*${i + 1}. ${say(x.name)}* (${t('msgBag')})`, line('msgQuantity', l.n), line('msgPrice', sum)];
       return [
         `*${i + 1}. ${say(x.name)}*${l.kind === 'pack' ? ` (${t('msgPackage')})` : ''}`,
-        `${t(x.trips ? 'msgFirstDay' : 'msgDay')}: ${longDay(l.day, true)}`,
-        `${t('msgHour')}: ${l.hour}`,
-        `${t('msgPeople')}: ${l.n}`,
-        `${t(x.place === 'to' ? 'msgDropoff' : 'msgPickup')}: ${l.place || t('msgLater')}`,
-        `${t('msgPrice')}: ${l.kind === 'ride' ? `${one} ${t('perCar')}` : `${l.n > 1 ? `${l.n} x ${one} = ` : ''}${money(cost(l))}`}`
+        ...(l.kind === 'ride' ? [line('from', l.from), line('to', l.to)] : [line('msgPlace', l.place)]),
+        line(x.trips ? 'msgFirstDay' : 'msgDay', longDay(l.day, true)),
+        line('msgHour', l.hour),
+        line('msgPeople', l.n),
+        line('msgPrice', l.kind === 'ride' ? `${one} ${t('perCar')}` : sum)
       ];
     });
     const bags = basket.some(l => l.kind === 'bag');
     return [
       t('msgOrder'),
+      line('msgName', wrote('who')),
       ...parts.map(p => p.join('\n')),
-      `*${t('total')}: ${money(total())}*` + (bags ? `\n${t('msgShipping')}` : ''),
-      `${t('msgName')}: ${$('who').value.trim()}` + (bags ? `\n${t('msgAddress')}: ${$('address').value.trim()}` : '')
-    ].join('\n\n').replace(/\u00a0/g, ' ');
+      `*${line('total', money(total()))}*` + (bags ? `\n${t('msgShipping')}` : ''),
+      bags && line('msgAddress', wrote('address'))
+    ].filter(Boolean).join('\n\n').replace(/\u00a0/g, ' ');
   };
 
   /* Drawing the page */
@@ -105,7 +107,6 @@
     all('[data-alt]').forEach(e => { e.alt = t(e.dataset.alt); });
     all('[data-lang]').forEach(e => e.setAttribute('aria-pressed', e.dataset.lang === lang));
     all('[data-cur]').forEach(e => e.setAttribute('aria-pressed', e.dataset.cur === cur()));
-    $('custom').href = whatsapp(t('msgCustom'));
     $('hello').href = $('phone').href = whatsapp(t('msgHello'));
     $('phone').textContent = `WhatsApp ${D.phone}`;
     $('map').href = D.map;
@@ -134,61 +135,16 @@
   };
 
   const drawBags = () => {
+    const own = `<article><div class="shot own"><img src="hero-poster.jpg" alt=""></div>
+      <h3>${t('ownTitle')}</h3><p>${t('customText')}</p>
+      <a class="pill" id="custom" href="${whatsapp(t('msgCustom'))}" target="_blank" rel="noopener">${t('customButton')}</a></article>`;
     $('bagList').innerHTML = D.bags.map(x => {
       const i = shown[x.id] || 0, name = say(x.name), p = x.photos[i];
       return `<article><div class="shot"><img src="${p.src}" alt="${esc(t('photoOf', { name, n: i + 1 }))}"${p.cut ? ' class="cut"' : ''}></div>
         <div class="thumbs">${x.photos.map((q, n) => `<button type="button" data-shot="${x.id}:${n}" data-key="shot${x.id}${n}" aria-pressed="${n === i}" aria-label="${esc(t('photoOf', { name, n: n + 1 }))}"><img src="${q.src}" alt=""></button>`).join('')}</div>
         <h3>${name}</h3><p>${say(x.line)}</p><p class="price">${big(x.price[cur()])}</p>
         <button type="button" class="pill" data-bag="${x.id}" data-key="bag${x.id}">${t('add')}</button></article>`;
-    }).join('');
-  };
-
-  const drawDays = x => {
-    const y = month.getFullYear(), m = month.getMonth();
-    $('monthName').textContent = cap(month.toLocaleDateString(LOCALE[lang], { month: 'long', year: 'numeric' }));
-    document.querySelector('[data-month="-1"]').disabled = iso(month) <= first;
-    document.querySelector('[data-month="1"]').disabled = month > new Date(today.getFullYear() + 1, today.getMonth() - 1, 1);
-    let html = '';
-    for (let i = 1; i < 8; i++) { // 1 January 2024 was a Monday
-      html += `<span aria-hidden="true">${cap(new Date(2024, 0, i).toLocaleDateString(LOCALE[lang], { weekday: 'short' }).slice(0, 2))}</span>`;
-    }
-    html += '<span></span>'.repeat((month.getDay() + 6) % 7);
-    for (let d = 1; d <= new Date(y, m + 1, 0).getDate(); d++) {
-      const s = iso(new Date(y, m, d)), past = s < first, full = !past && isFull(s, x);
-      html += `<button type="button" data-day="${s}" data-key="${s}"${full ? ' class="full"' : ''}${past || full ? ' disabled' : ''}
-        aria-pressed="${s === now.day}" aria-label="${esc(longDay(s) + (full ? `, ${t('fullDay')}` : ''))}">${d}</button>`;
-    }
-    $('days').innerHTML = html;
-    $('fullNote').hidden = !D.fullDays.length && !(x.fullDays || []).length;
-  };
-
-  const drawBooking = () => {
-    const x = find(now.kind, now.id), ride = now.kind === 'ride';
-    $('bookName').textContent = say(x.name);
-    $('bookNote').textContent = say(x.note);
-    $('bookNote').hidden = !x.note;
-    drawDays(x);
-    $('hours').hidden = ride;
-    $('clock').hidden = !ride;
-    if (ride) {
-      let list = '<option value="">--:--</option>';
-      for (let i = 0; i < 48; i++) {
-        const h = `${String(i >> 1).padStart(2, '0')}:${i % 2 ? '30' : '00'}`;
-        list += `<option${h === now.hour ? ' selected' : ''}>${h}</option>`;
-      }
-      $('clock').innerHTML = list;
-    } else {
-      $('hours').innerHTML = x.hours.map(h => `<button type="button" class="pill" data-hour="${h}" data-key="h${h}" aria-pressed="${h === now.hour}">${h}</button>`).join('');
-    }
-    $('people').textContent = now.n;
-    document.querySelector('[data-people="-1"]').disabled = now.n <= 1;
-    document.querySelector('[data-people="1"]').disabled = now.n >= (ride ? D.maxPeopleInCar : 20);
-    $('placeLabel').textContent = t(x.place === 'to' ? 'dropoff' : 'pickup');
-    $('place').placeholder = t(x.place === 'to' ? 'placeHintAir' : 'placeHint');
-    const missing = !now.day && !now.hour ? 'needBoth' : !now.day ? 'needDay' : !now.hour ? 'needHour' : '';
-    $('bookWhen').textContent = missing ? t(missing) : `${longDay(now.day)}, ${now.hour}`;
-    $('bookWhen').classList.remove('warn');
-    $('bookTotal').innerHTML = big(cost(now));
+    }).join('') + own;
   };
 
   const drawBasket = () => {
@@ -196,7 +152,8 @@
       const x = find(l.kind, l.id), name = say(x.name);
       const about = l.kind === 'bag'
         ? `<span class="few"><button type="button" class="round" data-few="${i}:-1" data-key="few${i}-" aria-label="${esc(t('less'))}">−</button>${l.n}<button type="button" class="round" data-few="${i}:1" data-key="few${i}+" aria-label="${esc(t('more'))}">+</button></span>`
-        : `<br><span class="mut small">${longDay(l.day)}, ${l.hour}<br>${people(l.n)}${l.place ? `<br>${esc(l.place)}` : ''}</span>`;
+        : `<br><span class="mut small">${longDay(l.day)}, ${l.hour}<br>${people(l.n)}<br>${l.kind === 'ride'
+          ? `${esc(line('from', l.from))}<br>${esc(line('to', l.to))}` : esc(line('msgPlace', l.place))}</span>`;
       return `<li><div>${name}${about}</div><span class="num">${big(cost(l))}</span><button type="button" class="round" data-remove="${i}" aria-label="${esc(t('remove', { name }))}">${cross}</button></li>`;
     }).join('');
     const bags = basket.some(l => l.kind === 'bag'), n = pieces();
@@ -205,10 +162,9 @@
     $('shipping').hidden = $('addressLine').hidden = !bags;
     $('total').innerHTML = big(total());
     $('order').href = whatsapp(message());
-    $('count').lastElementChild.textContent = n || '';
-    $('count').setAttribute('aria-label', t('basketCount', { n }));
-    $('barText').textContent = n ? `${n === 1 ? t('inBasket1') : t('inBasketN', { n })}, ${money(total())}` : '';
-    showBar();
+    $('count').textContent = n || '';
+    $('fab').setAttribute('aria-label', t('basketCount', { n }));
+    $('told').textContent = n ? t('basketCount', { n }) : '';
   };
 
   const drawPictures = () => {
@@ -228,7 +184,7 @@
     all('#stars input').forEach(i => i.setAttribute('aria-label', t('starN', { n: i.value })));
   };
 
-  const drawAll = () => { drawWords(); drawOffers(); drawBooking(); drawBags(); drawBasket(); drawPictures(); drawTalk(); };
+  const drawAll = () => { drawWords(); drawOffers(); Object.values(panels).forEach(p => p.draw()); drawBags(); drawBasket(); drawPictures(); drawTalk(); };
 
   // A short fade when every word or price on the page changes at once.
   const change = () => {
@@ -236,41 +192,151 @@
     if (document.startViewTransition && !calm.matches) document.startViewTransition(run); else run();
   };
 
-  /* Moving around */
-  const go = (to, focus) => {
-    to.scrollIntoView({ block: 'start' });
-    focus?.focus({ preventScroll: true });
-  };
   const again = (el, name) => { el.classList.remove(name); void el.offsetWidth; el.classList.add(name); };
 
-  let basketInView = false;
-  const showBar = () => {
-    const on = basket.length > 0 && !basketInView;
-    $('bar').classList.toggle('on', on);
-    $('bar').inert = !on;
-  };
-  if ('IntersectionObserver' in window) {
-    new IntersectionObserver(seen => { basketInView = seen[seen.length - 1].isIntersecting; showBar(); }, { rootMargin: '0px 0px -90px' }).observe($('basket'));
-  }
+  /* Booking: day, hour, the two things to write, people. The same panel stands
+     under the excursions, the packages and the transport. */
+  const makePanel = root => {
+    const kind = root.dataset.panel, ride = kind === 'ride', asks = ASK[kind];
+    const now = { kind, id: LIST[kind][0].id, day: '', hour: '', n: 2 };
+    let month = dayOf(first.slice(0, 8) + '01'), tried = false;
+    root.append($('panel').content.cloneNode(true));
+    const q = name => root.querySelector(`[data-p="${name}"]`);
+    const x = () => find(kind, now.id);
+    // Under which name an answer is kept: a hotel written once fills in everywhere,
+    // a destination belongs to its own ride.
+    const slot = key => key === 'who' ? key : key === 'place' ? 'hotel' : x()[key] === 'there' ? now.id : x()[key];
 
-  const choose = key => {
-    const [kind, id] = key.split(':'), x = find(kind, id), sameKind = kind === 'ride' && now.kind === 'ride';
-    now = { ...now, kind, id };
-    if (now.day && isFull(now.day, x)) now.day = '';
-    if (kind === 'ride') {
-      if (!sameKind) now.hour = '';
-      now.n = Math.min(now.n, D.maxPeopleInCar);
-    } else if (!x.hours.includes(now.hour)) now.hour = x.hours.length === 1 ? x.hours[0] : '';
-    drawBooking();
-    again($('bookName'), 'moved');
-    go($('book'), $('bookName'));
+    const missing = () => {
+      const when = [!now.day && ['day', 'needDay'], !now.hour && ['hour', 'needHour']];
+      const what = asks.map((key, i) => !wrote(slot(key)) && [`ask${i}`, NEED[key]]);
+      return (ride ? [...what, ...when] : [...when, ...what]).filter(Boolean); // in the order they stand on a phone
+    };
+
+    // The line above the price: the day and hour, or what is still missing.
+    const mark = () => {
+      const lost = missing(), when = now.day && now.hour, wrong = tried && lost.length > 0;
+      for (const name of ['day', 'hour', 'ask0', 'ask1']) {
+        const bad = wrong && lost.some(l => l[0] === name);
+        q(name).classList.toggle('lost', bad);
+        q(name).querySelector('input')?.setAttribute('aria-invalid', bad);
+      }
+      q('chosen').textContent = wrong ? t(lost[0][1]) : when ? `${longDay(now.day)}, ${now.hour}`
+        : t(now.day ? 'needHour' : now.hour ? 'needDay' : 'needBoth');
+      q('chosen').classList.toggle('warn', wrong);
+    };
+
+    const drawDays = () => {
+      const y = month.getFullYear(), m = month.getMonth();
+      q('month').textContent = cap(month.toLocaleDateString(LOCALE[lang], { month: 'long', year: 'numeric' }));
+      root.querySelector('[data-month="-1"]').disabled = iso(month) <= first;
+      root.querySelector('[data-month="1"]').disabled = month > new Date(today.getFullYear() + 1, today.getMonth() - 1, 1);
+      let html = '';
+      for (let i = 1; i < 8; i++) { // 1 January 2024 was a Monday
+        html += `<span aria-hidden="true">${cap(new Date(2024, 0, i).toLocaleDateString(LOCALE[lang], { weekday: 'short' }).slice(0, 2))}</span>`;
+      }
+      html += '<span></span>'.repeat((month.getDay() + 6) % 7);
+      for (let d = 1; d <= new Date(y, m + 1, 0).getDate(); d++) {
+        const s = iso(new Date(y, m, d)), past = s < first, full = !past && isFull(s, x());
+        html += `<button type="button" data-day="${s}" data-key="${kind}${s}"${full ? ' class="full"' : ''}${past || full ? ' disabled' : ''}
+          aria-pressed="${s === now.day}" aria-label="${esc(longDay(s) + (full ? `, ${t('fullDay')}` : ''))}">${d}</button>`;
+      }
+      q('days').innerHTML = html;
+      q('full').hidden = !D.fullDays.length && !(x().fullDays || []).length;
+    };
+
+    const drawHours = () => {
+      q('hours').hidden = ride;
+      q('clock').hidden = !ride;
+      if (!ride) {
+        q('hours').innerHTML = x().hours.map(h => `<button type="button" class="pill" data-hour="${h}" data-key="${kind}${h}" aria-pressed="${h === now.hour}">${h}</button>`).join('');
+        return;
+      }
+      let html = '<option value="">--:--</option>';
+      for (let i = 0; i < 48; i++) {
+        const h = `${String(i >> 1).padStart(2, '0')}:${i % 2 ? '30' : '00'}`;
+        html += `<option${h === now.hour ? ' selected' : ''}>${h}</option>`;
+      }
+      q('clock').innerHTML = html;
+    };
+
+    const draw = () => {
+      const { name, note, photo, photos = [photo] } = x(), side = q('photos');
+      q('title').textContent = say(name);
+      q('note').textContent = say(note);
+      q('note').hidden = !note;
+      if (side && side.dataset.of !== now.id) {
+        side.dataset.of = now.id;
+        side.innerHTML = photos.map(src => `<img src="${src}" alt="" loading="lazy">`).join('');
+      }
+      root.querySelectorAll('[data-book]').forEach(b => b.parentElement.setAttribute('aria-current', b.dataset.book === `${kind}:${now.id}`));
+      drawDays();
+      drawHours();
+      asks.forEach((key, i) => {
+        const input = q(`ask${i}`).querySelector('input');
+        input.previousElementSibling.textContent = t(ride ? `${key}Ask` : key);
+        input.placeholder = key === 'who' ? '' : t(`hint_${ride ? x()[key] : 'hotel'}`);
+        input.autocomplete = key === 'who' ? 'name' : 'off';
+        input.dataset.you = slot(key);
+        input.value = you[slot(key)] || '';
+      });
+      q('n').textContent = now.n;
+      root.querySelector('[data-n="-1"]').disabled = now.n <= 1;
+      root.querySelector('[data-n="1"]').disabled = now.n >= (ride ? D.maxPeopleInCar : 20);
+      q('total').innerHTML = big(cost(now));
+      mark();
+    };
+
+    const choose = id => {
+      now.id = id;
+      tried = false;
+      if (now.day && isFull(now.day, x())) now.day = '';
+      if (!ride && !x().hours.includes(now.hour)) now.hour = x().hours.length === 1 ? x().hours[0] : '';
+      root.parentElement.hidden = false;
+      draw();
+      again(q('title'), 'moved');
+      q('title').scrollIntoView({ block: 'start' });
+      q('title').focus({ preventScroll: true });
+    };
+
+    const add = button => {
+      const lost = missing();
+      tried = lost.length > 0;
+      mark();
+      if (tried) {
+        const box = q(lost[0][0]);
+        box.scrollIntoView({ block: 'nearest' });
+        box.querySelector('[data-day]:not([disabled]),[data-hour],select:not([hidden]),input')?.focus({ preventScroll: true });
+        return;
+      }
+      const l = { ...now };
+      asks.forEach(key => { if (key !== 'who') l[key] = wrote(slot(key)); });
+      const same = basket.findIndex(b => ['kind', 'id', 'day', 'hour'].every(k => b[k] === l[k]));
+      if (same < 0) basket.push(l); else basket[same] = l; // the same booking twice is a correction
+      saved();
+      tellAdded(button);
+    };
+
+    root.addEventListener('click', e => {
+      const b = e.target.closest('button'), d = b?.dataset;
+      if (!d) return;
+      if (d.day) now.day = d.day;
+      else if (d.hour) now.hour = d.hour;
+      else if (d.n) now.n += Number(d.n);
+      else if (d.month) month = new Date(month.getFullYear(), month.getMonth() + Number(d.month), 1);
+      else if ('add' in d) { add(b); return; }
+      else return;
+      redraw(draw);
+    });
+    q('clock').addEventListener('change', e => { now.hour = e.target.value; mark(); });
+    return { draw, choose, mark };
   };
 
   const saved = () => {
     memory('localStorage', 'ml-basket', basket);
     $('sent').hidden = true;
     redraw(drawBasket);
-    again($('count'), 'bump');
+    again($('fab'), 'bump');
   };
 
   const tellAdded = button => {
@@ -279,22 +345,6 @@
     button.scrollIntoView({ block: 'nearest' });
     clearTimeout(button.timer);
     button.timer = setTimeout(() => { button.textContent = t('add'); button.classList.remove('done'); }, 1600);
-  };
-
-  const addBooking = () => {
-    if (!now.day || !now.hour) {
-      $('bookWhen').classList.add('warn');
-      const next = !now.day ? document.querySelector('#days button:not([disabled])')
-        : now.kind === 'ride' ? $('clock') : document.querySelector('#hours button');
-      next?.focus({ preventScroll: true });
-      (now.day ? $('hourLabel') : $('book')).scrollIntoView({ block: 'nearest' });
-      return;
-    }
-    const line = { ...now, place: now.place.trim() };
-    const same = basket.findIndex(l => ['kind', 'id', 'day', 'hour'].every(k => l[k] === line[k]));
-    if (same < 0) basket.push(line); else basket[same] = line; // the same trip twice is a correction
-    saved();
-    tellAdded($('bookAdd'));
   };
 
   const addBag = button => {
@@ -330,6 +380,9 @@
     $('view').showModal();
   };
 
+  const panels = {};
+  all('[data-panel]').forEach(root => { panels[root.dataset.panel] = makePanel(root); });
+
   /* Every press on the page */
   document.addEventListener('click', e => {
     const b = e.target.closest('button,a');
@@ -337,11 +390,7 @@
     const d = b.dataset;
     if (d.lang) { lang = d.lang; memory('localStorage', 'ml-lang', lang); change(); }
     else if (d.cur) { picked = d.cur; memory('localStorage', 'ml-cur', picked); change(); }
-    else if (d.book) choose(d.book);
-    else if (d.day) { now.day = d.day; redraw(drawBooking); }
-    else if (d.hour) { now.hour = d.hour; redraw(drawBooking); }
-    else if (d.month) { month = new Date(month.getFullYear(), month.getMonth() + Number(d.month), 1); drawDays(find(now.kind, now.id)); }
-    else if (d.people) { now.n += Number(d.people); drawBooking(); }
+    else if (d.book) { const [kind, id] = d.book.split(':'); panels[kind].choose(id); }
     else if (d.bag) addBag(b);
     else if (d.shot) { const [id, n] = d.shot.split(':'); shown[id] = Number(n); redraw(drawBags); }
     else if (d.few) { const [i, n] = d.few.split(':').map(Number); basket[i].n += n; basket = basket.filter(l => l.n > 0); saved(); }
@@ -349,27 +398,29 @@
     else if (d.strip) slide(Number(d.strip));
     else if (d.open) openPicture(b);
     else if (d.view) showPicture(at + Number(d.view));
-    else if (b.id === 'viewClose') $('view').close();
-    else if (b.id === 'bookAdd') addBooking();
+    else if ('close' in d) b.closest('dialog').close();
+    else if (b.id === 'fab') $('basket').showModal();
     else if (b.id === 'clear') { basket = []; saved(); }
   });
 
-  $('clock').addEventListener('change', e => { now.hour = e.target.value; drawBooking(); });
-  $('place').addEventListener('input', e => { now.place = e.target.value; });
+  // A press beside the basket closes it.
+  $('basket').addEventListener('click', e => { if (e.target === $('basket')) $('basket').close(); });
 
-  /* Name and address: kept until the tab is closed */
-  const kept = memory('sessionStorage', 'ml-you') || {};
-  for (const id of ['who', 'address']) {
-    $(id).value = kept[id] || '';
-    $(id).addEventListener('input', () => {
-      memory('sessionStorage', 'ml-you', { who: $('who').value, address: $('address').value });
-      $('order').href = whatsapp(message());
-      $('warn').textContent = '';
-    });
-  }
+  /* What the visitor writes is asked once: the same name or place fills in everywhere */
+  all('dialog [data-you]').forEach(i => { i.value = you[i.dataset.you] || ''; });
+  document.addEventListener('input', e => {
+    const key = e.target.dataset?.you;
+    if (!key) return;
+    you[key] = e.target.value;
+    all(`[data-you="${key}"]`).forEach(i => { if (i !== e.target) i.value = you[key]; });
+    memory('sessionStorage', 'ml-you', you);
+    Object.values(panels).forEach(p => p.mark());
+    $('order').href = whatsapp(message());
+    $('warn').textContent = '';
+  });
   $('order').addEventListener('click', e => {
-    const lost = !$('who').value.trim() ? ['who', 'needName']
-      : !$('addressLine').hidden && !$('address').value.trim() ? ['address', 'needAddress'] : null;
+    const lost = !wrote('who') ? ['who', 'needWho']
+      : !$('addressLine').hidden && !wrote('address') ? ['address', 'needAddress'] : null;
     if (lost) {
       e.preventDefault();
       $('warn').textContent = t(lost[1]);

@@ -28,11 +28,12 @@ window.SHOP = {
   fullDays: ['2026-12-27', '2026-12-31', '2027-01-02', '2027-01-03', '2027-01-09',
     '2027-01-16', '2027-01-17', '2027-01-23', '2027-01-30', '2027-02-06', '2027-02-14'],
 
-  // Price for one person.
+  // Price for one person. photo stands on the card, photos beside the calendar.
   trips: [
     {
       id: 'agafay',
       photo: 'img/trips/agafay.webp',
+      photos: ['img/trips/g-shadow.webp'],
       price: { EUR: 100, USD: 100, GBP: 100, MAD: 1000 },
       length: 'half', km: 40,
       hours: ['09:00', '14:00', '17:00'],
@@ -52,6 +53,7 @@ window.SHOP = {
     {
       id: 'ourika',
       photo: 'img/trips/ourika.webp',
+      photos: ['img/trips/g-river.webp'],
       price: { EUR: 70, USD: 70, GBP: 70, MAD: 700 },
       length: 'full', km: 60,
       hours: ['08:30', '10:00'],
@@ -97,6 +99,7 @@ window.SHOP = {
       price: { EUR: 130, USD: 130, GBP: 130, MAD: 1300 },
       hours: ['16:00'],
       fullDays: [],
+      photos: ['img/trips/g-shadow.webp'],
       name: { en: 'Agafay evening', fr: 'Soirée à Agafay', es: 'Atardecer en Agafay' },
       line: {
         en: 'Car there and back, camels at sunset and dinner in the desert.',
@@ -110,6 +113,7 @@ window.SHOP = {
       trips: ['agafay', 'ourika', 'essaouira'],
       hours: ['08:30', '09:00'],
       fullDays: [],
+      photos: ['img/trips/agafay.webp', 'img/trips/ourika.webp', 'img/trips/essaouira.webp'],
       name: { en: 'All three trips', fr: 'Les trois excursions', es: 'Las tres excursiones' },
       line: {
         en: 'Agafay, Ourika and Essaouira, each on the day you like.',
@@ -124,32 +128,33 @@ window.SHOP = {
     }
   ],
 
-  // Price for the whole car. place: 'to' asks where to take the visitor,
-  // 'from' asks where to pick them up.
+  // Price for the whole car. The visitor always writes where they are and where
+  // they want to go. from and to choose the example shown in those two places:
+  // 'airport', 'hotel' or 'there'.
   maxPeopleInCar: 6,
   rides: [
     {
       id: 'airport',
       price: { EUR: 15, USD: 15, GBP: 15, MAD: 150 },
-      place: 'to',
+      from: 'airport', to: 'hotel',
       name: { en: 'Airport to the medina', fr: 'De l’aéroport à la médina', es: 'Del aeropuerto a la medina' }
     },
     {
       id: 'to-agafay',
       price: { EUR: 40, USD: 40, GBP: 40, MAD: 400 },
-      place: 'from',
+      from: 'hotel', to: 'there',
       name: { en: 'Marrakech to Agafay', fr: 'De Marrakech à Agafay', es: 'De Marrakech a Agafay' }
     },
     {
       id: 'to-ourika',
       price: { EUR: 50, USD: 50, GBP: 50, MAD: 500 },
-      place: 'from',
+      from: 'hotel', to: 'there',
       name: { en: 'Marrakech to Ourika', fr: 'De Marrakech à l’Ourika', es: 'De Marrakech a Ourika' }
     },
     {
       id: 'to-essaouira',
       price: { EUR: 120, USD: 120, GBP: 120, MAD: 1200 },
-      place: 'from',
+      from: 'hotel', to: 'there',
       name: { en: 'Marrakech to Essaouira', fr: 'De Marrakech à Essaouira', es: 'De Marrakech a Essaouira' }
     }
   ],
