@@ -1,14 +1,18 @@
-/* How the page works: language, currency, booking, basket and WhatsApp.
+/* How the page works: language, currency, menu, booking, basket and WhatsApp.
    Prices, hours, days and pictures are in data.js. Words are in texts.js. */
 (() => {
   'use strict';
   const D = window.SHOP, T = window.TEXTS;
   const LOCALE = { en: 'en-GB', fr: 'fr-FR', es: 'es-ES' };
   const SIGN = { EUR: '€', USD: '$', GBP: '£', MAD: 'MAD' };
-  const LIST = { trip: D.trips, pack: D.packages, ride: D.rides, bag: D.bags };
+  const LIST = { trip: D.trips, pack: D.packages, bag: D.bags };
+  // Transport is one thing, from where to where. Its price is agreed on WhatsApp.
+  const RIDE = { id: 'ride', name: Object.fromEntries(Object.keys(T).map(l => [l, T[l].rides])) };
   // What the visitor must write before a booking goes in the basket.
   const ASK = { trip: ['place', 'who'], pack: ['place', 'who'], ride: ['from', 'to'] };
   const NEED = { place: 'needPlace', who: 'needWho', from: 'needFrom', to: 'needTo' };
+  // Where the visitor is can also be a link to that place on Google Maps.
+  const MAPS = 'https://www.google.com/maps/search/?api=1&query=';
   // Excursions and transport are one order, bags another: two buttons, two messages, two numbers.
   const ORDER = { trips: l => l.kind !== 'bag', bags: l => l.kind === 'bag' };
   const NB = '\u00a0';
@@ -19,7 +23,7 @@
   const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
   const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
   const oneOf = (ok, ...tries) => tries.find(x => ok.includes(x));
-  const find = (kind, id) => (LIST[kind] || []).find(x => x.id === id);
+  const find = (kind, id) => kind === 'ride' ? RIDE : (LIST[kind] || []).find(x => x.id === id);
 
   // Kept in the visitor's own browser. The page works without it.
   const memory = (where, key, value) => {
@@ -33,8 +37,13 @@
   /* Days are plain text, 2027-01-14, so no time zone can move them. */
   const iso = d => [d.getFullYear(), d.getMonth() + 1, d.getDate()].map(n => String(n).padStart(2, '0')).join('-');
   const dayOf = s => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d); };
-  const today = new Date();
-  const first = iso(new Date(today.getFullYear(), today.getMonth(), today.getDate() + D.daysAhead));
+  const dayIn = n => { const d = new Date(); return iso(new Date(d.getFullYear(), d.getMonth(), d.getDate() + n)); };
+  // An hour of today that has already passed.
+  const gone = (day, hour) => day === dayIn(0) && hour <= new Date().toTimeString().slice(0, 5);
+  const firstDay = kind => {
+    const n = kind === 'ride' ? D.daysAhead.rides : D.daysAhead.trips;
+    return dayIn(gone(dayIn(n), '23:30') ? n + 1 : n);
+  };
   const isFull = (s, x) => D.fullDays.includes(s) || (x.fullDays || []).includes(s);
 
   /* What the visitor has chosen */
@@ -45,7 +54,7 @@
   const you = memory('sessionStorage', 'ml-you') || {}; // what they write, kept until the tab is closed
   const wrote = key => (you[key] || '').trim();
   const whole = l => l && find(l.kind, l.id) && l.n > 0
-    && (l.kind === 'bag' || (l.day >= first && ASK[l.kind].every(k => k === 'who' || l[k])));
+    && (l.kind === 'bag' || (l.day >= firstDay(l.kind) && !gone(l.day, l.hour) && ASK[l.kind].every(k => k === 'who' || l[k])));
   const inOrder = list => list.sort((a, b) => ORDER.bags(a) - ORDER.bags(b)); // bags last
   let basket = inOrder([].concat(memory('localStorage', 'ml-basket') || []).filter(whole));
   let opened = memory('sessionStorage', 'ml-opened') || {}; // the orders already opened in WhatsApp
@@ -62,33 +71,35 @@
   const longDay = (s, year) => cap(dayOf(s).toLocaleDateString(LOCALE[lang],
     { weekday: 'long', day: 'numeric', month: 'long', ...(year && { year: 'numeric' }) }));
   const people = n => n === 1 ? t('person1') : t('personN', { n });
-  const cost = l => find(l.kind, l.id).price[cur()] * (l.kind === 'ride' ? 1 : l.n);
+  const isRide = l => l.kind === 'ride';
+  const cost = l => isRide(l) ? 0 : find(l.kind, l.id).price[cur()] * l.n;
   const total = (lines = basket) => lines.reduce((sum, l) => sum + cost(l), 0);
   const pieces = () => basket.reduce((sum, l) => sum + (l.kind === 'bag' ? l.n : 1), 0);
-  const whatsapp = (text, to = 'bags') => `https://wa.me/${D.whatsapp[to]}?text=${encodeURIComponent(`*${D.messageName}*\n\n${text}`)}`;
+  const whatsapp = (text, to) => `https://wa.me/${D.whatsapp[to]}?text=${encodeURIComponent(`*${D.messageName}*\n\n${text}`)}`;
 
   /* An order, as it arrives in WhatsApp */
   const line = (key, value) => `${t(key)}${lang === 'fr' ? NB : ''}: ${value}`;
   const linesOf = o => basket.filter(ORDER[o]);
   const message = o => {
     const parts = linesOf(o).map((l, i) => {
-      const x = find(l.kind, l.id), one = money(x.price[cur()]), sum = `${l.n > 1 ? `${l.n} x ${one} = ` : ''}${money(cost(l))}`;
+      const x = find(l.kind, l.id), sum = x.price && `${l.n > 1 ? `${l.n} x ${money(x.price[cur()])} = ` : ''}${money(cost(l))}`;
       if (l.kind === 'bag') return [`*${i + 1}. ${say(x.name)}* (${t('msgBag')})`, line('msgQuantity', l.n), line('msgPrice', sum)];
       return [
         `*${i + 1}. ${say(x.name)}*${l.kind === 'pack' ? ` (${t('msgPackage')})` : ''}`,
-        ...(l.kind === 'ride' ? [line('from', l.from), line('to', l.to)] : [line('msgPlace', l.place)]),
+        ...(isRide(l) ? [line('from', l.from), line('to', l.to)] : [line('msgPlace', l.place)]),
         line(x.trips ? 'msgFirstDay' : 'msgDay', longDay(l.day, true)),
         line('msgHour', l.hour),
         line('msgPeople', l.n),
-        line('msgPrice', l.kind === 'ride' ? `${one} ${t('perCar')}` : sum)
+        ...(sum ? [line('msgPrice', sum)] : [])
       ];
     });
-    const bags = o === 'bags';
+    const bags = o === 'bags', sum = total(linesOf(o));
     return [
       t(bags ? 'msgOrder' : 'msgBook'),
       line('msgName', wrote('who')),
       ...parts.map(p => p.join('\n')),
-      `*${line('total', money(total(linesOf(o))))}*` + (bags ? `\n${t('msgShipping')}` : ''),
+      sum > 0 && `*${line('total', money(sum))}*` + (bags ? `\n${t('msgShipping')}` : ''),
+      linesOf(o).some(isRide) && t('msgRidePrice'),
       bags && line('msgAddress', wrote('address'))
     ].filter(Boolean).join('\n\n').replace(/\u00a0/g, ' ');
   };
@@ -114,8 +125,8 @@
     all('[data-alt]').forEach(e => { e.alt = t(e.dataset.alt); });
     all('[data-lang]').forEach(e => e.setAttribute('aria-pressed', e.dataset.lang === lang));
     all('[data-cur]').forEach(e => e.setAttribute('aria-pressed', e.dataset.cur === cur()));
-    $('hello').href = $('phone').href = whatsapp(t('msgHello'));
-    $('phone').textContent = `WhatsApp ${D.phone}`;
+    all('[data-hello]').forEach(e => { e.href = whatsapp(t('msgHello'), e.dataset.hello); });
+    all('[data-phone]').forEach(e => { e.textContent = `WhatsApp ${D.phone[e.dataset.phone]}`; });
     $('map').href = D.map;
   };
 
@@ -136,15 +147,12 @@
         <div class="cost"><p class="price">${big(x.price[cur()])}</p><p class="mut small">${t('perPerson')}</p></div>
         ${bookButton(`pack:${x.id}`, say(x.name))}</li>`;
     }).join('');
-
-    $('rideList').innerHTML = D.rides.map(x => `<li><span>${say(x.name)}</span>
-      <span class="num">${big(x.price[cur()])}</span>${bookButton(`ride:${x.id}`, say(x.name))}</li>`).join('');
   };
 
   const drawBags = () => {
     const own = `<article><div class="shot own"><img src="hero-poster.jpg" alt=""></div>
       <h3>${t('ownTitle')}</h3><p>${t('customText')}</p>
-      <a class="pill" id="custom" href="${whatsapp(t('msgCustom'))}" target="_blank" rel="noopener">${t('customButton')}</a></article>`;
+      <a class="pill" id="custom" href="${whatsapp(t('msgCustom'), 'bags')}" target="_blank" rel="noopener">${t('customButton')}</a></article>`;
     $('bagList').innerHTML = D.bags.map(x => {
       const i = shown[x.id] || 0, name = say(x.name), p = x.photos[i];
       return `<article><div class="shot"><img src="${p.src}" alt="${esc(t('photoOf', { name, n: i + 1 }))}"${p.cut ? ' class="cut"' : ''}></div>
@@ -154,39 +162,46 @@
     }).join('') + own;
   };
 
-  // One button for each order in the basket. When there are two, each says what it sends.
+  // One button for each order in the basket. When there are two, each says what it sends
+  // and what it costs, but not with transport in it: that price is still to be agreed.
   // An order that is already open in WhatsApp gets a tick, until something in it changes.
   const written = o => JSON.stringify([linesOf(o), wrote('who'), o === 'bags' && wrote('address')]);
   const drawOrders = () => {
     const list = Object.keys(ORDER).filter(o => linesOf(o).length), two = list.length > 1;
     const done = list.filter(o => opened[o] === written(o));
     $('orders').innerHTML = list.map(o => {
-      const lines = linesOf(o), rides = lines.filter(l => l.kind === 'ride').length, went = done.includes(o);
+      const lines = linesOf(o), rides = lines.filter(isRide).length, went = done.includes(o), sum = rides ? 0 : total(lines);
       const what = t(o === 'bags' ? 'bags' : !rides ? 'trips' : rides < lines.length ? 'tripsRides' : 'rides');
       return `<a class="pill solid wide tall${went ? ' went' : ''}" data-order="${o}" data-key="order${o}" href="${whatsapp(message(o), o)}" target="_blank" rel="noopener"${two
-        ? ` aria-label="${esc(`${t('order')}: ${what} ${money(total(lines))}`)}"` : ''}>${went ? tick : bubble}${two
-        ? `<span>${what}</span><span class="num">${big(total(lines))}</span>` : `<span>${t('order')}</span>`}</a>`;
+        ? ` aria-label="${esc(`${t('order')}: ${what}${sum ? ` ${money(sum)}` : ''}`)}"` : ''}>${went ? tick : bubble}<span>${two ? what : t('order')}</span>${two && sum
+        ? `<span class="num">${big(sum)}</span>` : ''}</a>`;
     }).join('');
+    $('orders').classList.toggle('both', two);
     $('two').hidden = !two;
     $('sent').hidden = !done.length;
     $('next').hidden = done.length === list.length;
     $('clear').hidden = done.length < list.length;
   };
 
+  // A place in the basket: its name, or the link to it.
+  const placeOf = s => s.startsWith(MAPS) ? `<a href="${esc(s)}" target="_blank" rel="noopener">${t('spot')}</a>` : esc(s);
+
   const drawBasket = () => {
     $('lines').innerHTML = basket.map((l, i) => {
       const x = find(l.kind, l.id), name = say(x.name);
       const about = l.kind === 'bag'
         ? `<span class="few"><button type="button" class="round" data-few="${i}:-1" data-key="few${i}-" aria-label="${esc(t('less'))}">−</button>${l.n}<button type="button" class="round" data-few="${i}:1" data-key="few${i}+" aria-label="${esc(t('more'))}">+</button></span>`
-        : `<br><span class="mut small">${longDay(l.day)}, ${l.hour}<br>${people(l.n)}<br>${l.kind === 'ride'
-          ? `${esc(line('from', l.from))}<br>${esc(line('to', l.to))}` : esc(line('msgPlace', l.place))}</span>`;
-      return `<li><div>${name}${about}</div><span class="num">${big(cost(l))}</span><button type="button" class="round" data-remove="${i}" aria-label="${esc(t('remove', { name }))}">${cross}</button></li>`;
+        : `<br><span class="mut small">${longDay(l.day)}, ${l.hour}<br>${people(l.n)}<br>${isRide(l)
+          ? `${line('from', placeOf(l.from))}<br>${line('to', esc(l.to))}<br>${t('ridePrice')}` : line('msgPlace', placeOf(l.place))}</span>`;
+      return `<li><div>${name}${about}</div>${isRide(l) ? '' : `<span class="num">${big(cost(l))}</span>`}<button type="button" class="round" data-remove="${i}" aria-label="${esc(t('remove', { name }))}">${cross}</button></li>`;
     }).join('');
-    const bags = basket.some(ORDER.bags), n = pieces();
+    const bags = basket.some(ORDER.bags), n = pieces(), sum = total();
     $('lines').hidden = $('checkout').hidden = !basket.length;
     $('empty').hidden = basket.length > 0;
     $('shipping').hidden = $('addressLine').hidden = !bags;
-    $('total').innerHTML = big(total());
+    $('totalWord').hidden = $('total').hidden = !sum;
+    $('rideApart').hidden = !sum || !basket.some(isRide);
+    $('total').innerHTML = big(sum);
     drawOrders();
     $('count').textContent = n || '';
     $('fab').setAttribute('aria-label', t('basketCount', { n }));
@@ -224,18 +239,20 @@
      under the excursions, the packages and the transport. */
   const makePanel = root => {
     const kind = root.dataset.panel, ride = kind === 'ride', asks = ASK[kind];
-    const now = { kind, id: LIST[kind][0].id, day: '', hour: '', n: 2 };
-    let month = dayOf(first.slice(0, 8) + '01'), tried = false;
+    const now = { kind, id: ride ? RIDE.id : LIST[kind][0].id, day: '', hour: '', n: 2 };
+    let month = dayOf(firstDay(kind).slice(0, 8) + '01'), tried = false;
+    let looking = ''; // 'wait' while the phone looks for the visitor, 'fail' when it gives nothing
     root.append($('panel').content.cloneNode(true));
     const q = name => root.querySelector(`[data-p="${name}"]`);
     const x = () => find(kind, now.id);
-    // Under which name an answer is kept: a hotel written once fills in everywhere,
-    // a destination belongs to its own ride.
-    const slot = key => key === 'who' ? key : key === 'place' ? 'hotel' : x()[key] === 'there' ? now.id : x()[key];
+    if (ride) { // from where to where stands first, then the day, then the hour
+      q('ways').append(q('ask0'), q('ask1'));
+      root.querySelector('.form').prepend(q('hour'));
+    }
 
     const missing = () => {
-      const when = [!now.day && ['day', 'needDay'], !now.hour && ['hour', 'needHour']];
-      const what = asks.map((key, i) => !wrote(slot(key)) && [`ask${i}`, NEED[key]]);
+      const when = [!now.day && ['day', 'needDay'], (!now.hour || gone(now.day, now.hour)) && ['hour', 'needHour']];
+      const what = asks.map((key, i) => !wrote(key) && [`ask${i}`, NEED[key]]);
       return (ride ? [...what, ...when] : [...when, ...what]).filter(Boolean); // in the order they stand on a phone
     };
 
@@ -253,10 +270,10 @@
     };
 
     const drawDays = () => {
-      const y = month.getFullYear(), m = month.getMonth();
+      const y = month.getFullYear(), m = month.getMonth(), first = firstDay(kind), last = dayOf(dayIn(0));
       q('month').textContent = cap(month.toLocaleDateString(LOCALE[lang], { month: 'long', year: 'numeric' }));
       root.querySelector('[data-month="-1"]').disabled = iso(month) <= first;
-      root.querySelector('[data-month="1"]').disabled = month > new Date(today.getFullYear() + 1, today.getMonth() - 1, 1);
+      root.querySelector('[data-month="1"]').disabled = month > new Date(last.getFullYear() + 1, last.getMonth() - 1, 1);
       let html = '';
       for (let i = 1; i < 8; i++) { // 1 January 2024 was a Monday
         html += `<span aria-hidden="true">${cap(new Date(2024, 0, i).toLocaleDateString(LOCALE[lang], { weekday: 'short' }).slice(0, 2))}</span>`;
@@ -281,13 +298,49 @@
       let html = '<option value="">--:--</option>';
       for (let i = 0; i < 48; i++) {
         const h = `${String(i >> 1).padStart(2, '0')}:${i % 2 ? '30' : '00'}`;
-        html += `<option${h === now.hour ? ' selected' : ''}>${h}</option>`;
+        if (!gone(now.day, h)) html += `<option${h === now.hour ? ' selected' : ''}>${h}</option>`;
       }
       q('clock').innerHTML = html;
     };
 
+    /* Where the visitor is: a name they write, or a link to their own place on Google Maps.
+       The phone gives that place only when they press the button and allow it. */
+    const drawPlace = () => {
+      const place = wrote(asks[0]), link = place.startsWith(MAPS), box = q('ask0'), turned = q('here').hidden === link;
+      const input = box.querySelector('input'), button = box.querySelector('[data-locate]'), held = box.contains(document.activeElement);
+      input.hidden = button.hidden = link;
+      q('here').hidden = !link;
+      q('see').href = link ? place : '#';
+      q('locate').textContent = t(looking === 'wait' ? 'spotWait' : 'spot');
+      button.setAttribute('aria-busy', looking === 'wait');
+      q('nowhere').textContent = looking === 'fail' && !place ? t('spotFail') : '';
+      if (turned && held) (link ? box.querySelector('[data-forget]') : input).focus({ preventScroll: true });
+    };
+    const locate = () => {
+      if (looking === 'wait') return;
+      const before = wrote(asks[0]);
+      let timer = 0;
+      const found = place => {
+        clearTimeout(timer);
+        const same = wrote(asks[0]) === before; // or have they written it meanwhile?
+        looking = same && !place ? 'fail' : '';
+        if (same && place) {
+          write(asks[0], MAPS + encodeURIComponent([place.latitude, place.longitude].map(n => n.toFixed(5)).join()));
+          $('told').textContent = t('spotDone');
+        } else drawPlace();
+      };
+      looking = 'wait';
+      drawPlace();
+      if (!navigator.geolocation) { found(); return; }
+      timer = setTimeout(found, 30000); // some browsers never answer when the question is left open
+      navigator.geolocation.getCurrentPosition(p => found(p.coords), () => found(), { enableHighAccuracy: true, timeout: 20000, maximumAge: 60000 });
+    };
+
     const draw = () => {
       const { name, note, photo, photos = [photo] } = x(), side = q('photos');
+      if (gone(now.day, now.hour)) now.hour = '';
+      q('title').hidden = q('total').hidden = ride;
+      q('later').hidden = !ride;
       q('title').textContent = say(name);
       q('note').textContent = say(note);
       q('note').hidden = !note;
@@ -295,20 +348,20 @@
         side.dataset.of = now.id;
         side.innerHTML = photos.map(src => `<img src="${src}" alt="" loading="lazy">`).join('');
       }
-      root.querySelectorAll('[data-book]').forEach(b => b.parentElement.setAttribute('aria-current', b.dataset.book === `${kind}:${now.id}`));
       drawDays();
       drawHours();
       asks.forEach((key, i) => {
         const input = q(`ask${i}`).querySelector('input');
         input.previousElementSibling.textContent = t(ride ? `${key}Ask` : key);
-        input.placeholder = key === 'who' ? '' : t(`hint_${ride ? x()[key] : 'hotel'}`);
+        input.placeholder = key === 'who' ? '' : t(`hint_${key}`);
         input.autocomplete = key === 'who' ? 'name' : 'off';
-        input.dataset.you = slot(key);
-        input.value = you[slot(key)] || '';
+        input.dataset.you = key;
+        input.value = you[key] || '';
       });
+      drawPlace();
       q('n').textContent = now.n;
       root.querySelector('[data-n="-1"]').disabled = now.n <= 1;
-      root.querySelector('[data-n="1"]').disabled = now.n >= (ride ? D.maxPeopleInCar : 20);
+      root.querySelector('[data-n="1"]').disabled = now.n >= 20;
       q('total').innerHTML = big(cost(now));
       mark();
     };
@@ -317,7 +370,7 @@
       now.id = id;
       tried = false;
       if (now.day && isFull(now.day, x())) now.day = '';
-      if (!ride && !x().hours.includes(now.hour)) now.hour = x().hours.length === 1 ? x().hours[0] : '';
+      if (!x().hours.includes(now.hour)) now.hour = x().hours.length === 1 ? x().hours[0] : '';
       root.parentElement.hidden = false;
       draw();
       again(q('title'), 'moved');
@@ -328,7 +381,7 @@
     const add = button => {
       const lost = missing();
       tried = lost.length > 0;
-      mark();
+      if (gone(now.day, now.hour)) draw(); else mark();
       if (tried) {
         const box = q(lost[0][0]);
         box.scrollIntoView({ block: 'nearest' });
@@ -336,7 +389,7 @@
         return;
       }
       const l = { ...now };
-      asks.forEach(key => { if (key !== 'who') l[key] = wrote(slot(key)); });
+      asks.forEach(key => { if (key !== 'who') l[key] = wrote(key); });
       const same = basket.findIndex(b => ['kind', 'id', 'day', 'hour'].every(k => b[k] === l[k]));
       if (same < 0) basket.push(l); else basket[same] = l; // the same booking twice is a correction
       saved();
@@ -351,11 +404,13 @@
       else if (d.n) now.n += Number(d.n);
       else if (d.month) month = new Date(month.getFullYear(), month.getMonth() + Number(d.month), 1);
       else if ('add' in d) { add(b); return; }
+      else if ('locate' in d) { locate(); return; }
+      else if ('forget' in d) { write(asks[0], ''); return; }
       else return;
       redraw(draw);
     });
     q('clock').addEventListener('change', e => { now.hour = e.target.value; mark(); });
-    return { draw, choose, mark };
+    return { draw, choose, mark, place: drawPlace };
   };
 
   const saved = () => {
@@ -425,24 +480,24 @@
     else if (d.view) showPicture(at + Number(d.view));
     else if ('close' in d) b.closest('dialog').close();
     else if (b.id === 'fab') $('basket').showModal();
+    else if (b.id === 'burger') $('menu').showModal();
     else if (b.id === 'clear') { basket = []; opened = {}; memory('sessionStorage', 'ml-opened', opened); saved(); }
   });
 
-  // A press beside the basket closes it.
-  $('basket').addEventListener('click', e => { if (e.target === $('basket')) $('basket').close(); });
+  // A press beside the basket or the menu closes it.
+  all('.drawer').forEach(d => d.addEventListener('click', e => { if (e.target === d) d.close(); }));
 
   /* What the visitor writes is asked once: the same name or place fills in everywhere */
   all('dialog [data-you]').forEach(i => { i.value = you[i.dataset.you] || ''; });
-  document.addEventListener('input', e => {
-    const key = e.target.dataset?.you;
-    if (!key) return;
-    you[key] = e.target.value;
-    all(`[data-you="${key}"]`).forEach(i => { if (i !== e.target) i.value = you[key]; });
+  const write = (key, value, field) => {
+    you[key] = value;
+    all(`[data-you="${key}"]`).forEach(i => { if (i !== field) i.value = value; });
     memory('sessionStorage', 'ml-you', you);
-    Object.values(panels).forEach(p => p.mark());
+    Object.values(panels).forEach(p => { p.mark(); p.place(); });
     drawOrders();
     $('warn').textContent = '';
-  });
+  };
+  document.addEventListener('input', e => { if (e.target.dataset?.you) write(e.target.dataset.you, e.target.value, e.target); });
   $('orders').addEventListener('click', e => {
     const o = e.target.closest('[data-order]')?.dataset.order;
     if (!o) return;
@@ -460,7 +515,7 @@
   $('reviewSend').addEventListener('click', e => {
     const stars = document.querySelector('#stars input:checked')?.value, text = $('reviewText').value.trim();
     if (!stars || !text) { e.preventDefault(); $('reviewWarn').textContent = t('needReview'); return; }
-    $('reviewSend').href = whatsapp([t('msgReview'), `${t('msgStars')}: ${stars}/5`, text, $('reviewName').value.trim()].filter(Boolean).join('\n\n'));
+    $('reviewSend').href = whatsapp([t('msgReview'), `${t('msgStars')}: ${stars}/5`, text, $('reviewName').value.trim()].filter(Boolean).join('\n\n'), 'trips');
   });
 
   $('reviews').addEventListener('input', () => { $('reviewWarn').textContent = ''; });
@@ -478,6 +533,22 @@
     if (from !== null && Math.abs(e.clientX - from) > 45) showPicture(at + (e.clientX < from ? 1 : -1));
     from = null;
   });
+
+  /* A page left open would keep its old prices and numbers. When the visitor comes
+     back to it, it asks whether the site has changed, and loads again if so. */
+  const mine = document.documentElement.dataset.version;
+  let asking = Date.now();
+  const renew = async () => {
+    if (document.hidden || Date.now() - asking < 15000) return;
+    asking = Date.now();
+    try {
+      const page = await (await fetch(location.pathname, { cache: 'no-cache' })).text();
+      const theirs = page.match(/<html[^>]* data-version="([^"]+)"/)?.[1];
+      if (theirs && theirs !== mine) location.reload();
+    } catch (e) { /* no network: the page stays as it is */ }
+  };
+  document.addEventListener('visibilitychange', renew);
+  addEventListener('pageshow', renew);
 
   // Safari shows a button as pressed only when the page listens for touches.
   document.addEventListener('touchstart', () => {}, { passive: true });

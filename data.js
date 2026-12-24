@@ -1,36 +1,36 @@
 /*
   Everything the shop may want to change is in this file:
-  WhatsApp numbers, prices, hours, full days, trips, cars, packages, bags,
-  reviews and pictures.
+  WhatsApp numbers, prices, hours, full days, trips, packages, bags, reviews
+  and pictures.
 
   PRICES are written by hand, one for each currency. They do not follow
   the exchange rate.
 
   FULL DAYS are written year-month-day, for example '2027-01-16'.
 
-  EXAMPLES: the prices of trips, cars and packages, the hours, the
-  distances and the full days are examples until the shop gives its own.
+  EXAMPLES: the prices of trips and packages, the hours, the distances and
+  the full days are examples until the shop gives its own.
   The two bag prices in euros are the real ones.
 */
 window.SHOP = {
   // The first line of every message that arrives in WhatsApp.
   messageName: "I'm not a tourist guide",
 
-  // Where the orders arrive. Country code first, no + and no spaces.
-  // Bags are one order, excursions with transport another. A visitor who
-  // takes both gets two buttons and sends two messages.
-  whatsapp: {
-    bags: '212617233240', // also questions and reviews
-    trips: '212684249704' // excursions, packages and transport
-  },
-  phone: '+212 617 233 240', // the number shown at the foot of the page
+  // Where the messages arrive. Country code first, no + and no spaces.
+  // bags is for bags and nothing else. trips is for all the rest: excursions,
+  // packages, transport and reviews. A visitor who takes a bag and an excursion
+  // gets two buttons and sends two messages.
+  whatsapp: { trips: '212684249704', bags: '212617233240' },
+  phone: { trips: '+212 684 249 704', bags: '+212 617 233 240' }, // as shown on the page
   map: 'https://maps.app.goo.gl/QsNMcAPnP3YWEUnH9',
 
   // The currency each language opens with. The visitor can change it.
   firstCurrency: { en: 'GBP', fr: 'EUR', es: 'EUR' },
 
-  // 1 = tomorrow is the first day that can be booked.
-  daysAhead: 1,
+  // The first day that can be booked: 0 = today, 1 = tomorrow.
+  // Transport has no price here: the visitor writes from where to where, and
+  // the price is agreed on WhatsApp.
+  daysAhead: { trips: 1, rides: 0 },
 
   // Days when nothing can be booked. They are crossed out in the calendar.
   // For one trip only, write the days in its own fullDays.
@@ -134,37 +134,6 @@ window.SHOP = {
         fr: 'Choisissez le jour de la première excursion. Nous fixons les deux autres sur WhatsApp.',
         es: 'Elige el día de la primera excursión. Las otras dos las acordamos por WhatsApp.'
       }
-    }
-  ],
-
-  // Price for the whole car. The visitor always writes where they are and where
-  // they want to go. from and to choose the example shown in those two places:
-  // 'airport', 'hotel' or 'there'.
-  maxPeopleInCar: 6,
-  rides: [
-    {
-      id: 'airport',
-      price: { EUR: 15, USD: 15, GBP: 15, MAD: 150 },
-      from: 'airport', to: 'hotel',
-      name: { en: 'Airport to the medina', fr: 'De l’aéroport à la médina', es: 'Del aeropuerto a la medina' }
-    },
-    {
-      id: 'to-agafay',
-      price: { EUR: 40, USD: 40, GBP: 40, MAD: 400 },
-      from: 'hotel', to: 'there',
-      name: { en: 'Marrakech to Agafay', fr: 'De Marrakech à Agafay', es: 'De Marrakech a Agafay' }
-    },
-    {
-      id: 'to-ourika',
-      price: { EUR: 50, USD: 50, GBP: 50, MAD: 500 },
-      from: 'hotel', to: 'there',
-      name: { en: 'Marrakech to Ourika', fr: 'De Marrakech à l’Ourika', es: 'De Marrakech a Ourika' }
-    },
-    {
-      id: 'to-essaouira',
-      price: { EUR: 120, USD: 120, GBP: 120, MAD: 1200 },
-      from: 'hotel', to: 'there',
-      name: { en: 'Marrakech to Essaouira', fr: 'De Marrakech à Essaouira', es: 'De Marrakech a Essaouira' }
     }
   ],
 

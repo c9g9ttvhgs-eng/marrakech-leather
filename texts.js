@@ -1,10 +1,11 @@
 /* The words of the page in its three languages. Names, prices and pictures are in data.js. */
 window.TEXTS = {
   en: {
-    title: 'Marrakech Leather: excursions, transport and handmade bags',
+    title: 'I am not a tourist guide: excursions, transport and handmade bags',
     skip: 'Skip to the excursions',
     trips: 'Excursions', rides: 'Transport', bags: 'Bags', packs: 'Excursion packages',
-    pictures: 'Pictures', reviews: 'Reviews', questions: 'Questions', shop: 'The shop',
+    pictures: 'Pictures', reviews: 'Reviews', questions: 'Questions', shop: 'Shop and location',
+    menu: 'Menu', home: 'Home',
     language: 'Language', currency: 'Currency', main: 'Main',
     basketCount: 'Your basket: {n}',
 
@@ -15,7 +16,7 @@ window.TEXTS = {
 
     tripsLead: 'Where do you want to go?',
     half: 'Half day', full: 'Full day',
-    perPerson: 'per person', perCar: 'per car',
+    perPerson: 'per person',
     book: 'Book',
 
     packsLead: 'Several things in one price.',
@@ -26,14 +27,19 @@ window.TEXTS = {
     fullNote: 'Crossed-out days are full.', fullDay: 'full',
     needDay: 'Choose a day', needHour: 'Choose an hour', needBoth: 'Choose a day and an hour',
     people: 'People', less: 'One less', more: 'One more',
-    place: 'Where are you staying?', needPlace: 'Write where you are staying.',
+    place: 'Where are you staying?', needPlace: 'Write where you are staying, or add your location.',
     who: 'Your full name', needWho: 'Write your name.',
-    from: 'From', fromAsk: 'From: where are you?', needFrom: 'Write where you are.',
+    from: 'From', fromAsk: 'From: where are you?', needFrom: 'Write where you are, or add your location.',
     to: 'To', toAsk: 'To: where do you want to go?', needTo: 'Write where you want to go.',
-    hint_hotel: 'Hotel or riad', hint_airport: 'Airport and flight number', hint_there: 'Camp, hotel or address',
+    hint_place: 'Hotel or riad', hint_from: 'Hotel, riad, airport…', hint_to: 'Name of the place',
+    spot: 'My location on Google Maps', spotWait: 'Looking for you…',
+    spotDone: 'Your location is added.', spotSee: 'See it on Google Maps', spotRemove: 'Remove your location',
+    spotFail: 'We could not get your location. Allow it on your phone, or write the name of the place.',
     add: 'Add to basket', added: 'Added',
 
-    ridesLead: 'Price per car, not per person.',
+    ridesLead: 'Where from, where to, and when?',
+    ridePrice: 'We tell you the price on WhatsApp.',
+    rideApart: 'Transport is not in this total: we tell you its price on WhatsApp.',
 
     bagsLead: 'Stitched by hand in our shop.',
     photoOf: '{name}, photo {n}',
@@ -58,7 +64,7 @@ window.TEXTS = {
     faq: [
       ['How do I pay?', 'You don’t pay on this website. Your order opens in WhatsApp and we agree the payment with you there.'],
       ['When is my booking confirmed?', 'When we answer you on WhatsApp. In the calendar, the days that are already full are crossed out.'],
-      ['Can you pick me up at my hotel?', 'Write the name of your hotel or riad when you book. We confirm the meeting point and the time on WhatsApp.'],
+      ['Can you pick me up at my hotel?', 'Write the name of your hotel or riad when you book, or add your location on Google Maps. We confirm the meeting point and the time on WhatsApp.'],
       ['Can I change the day or cancel?', 'Write to us on WhatsApp as early as you can and we will look for another day with you.'],
       ['Do you send bags to other countries?', 'Yes, we ship to every country in the world. Shipping is not in the price of the bag: we agree it with you on WhatsApp, depending on your country.'],
       ['Will my bag look like the one in the picture?', 'Very close, but never the same. Every hide is different, so no two bags are exactly alike.']
@@ -69,7 +75,7 @@ window.TEXTS = {
     howWasIt: 'How was it?', yourName: 'Your name',
     sendReview: 'Send it on WhatsApp', needReview: 'Choose your stars and write a few words.',
 
-    shopText: 'Marrakech Leather is a family leather shop in the old medina of Marrakech. We choose every hide ourselves and make each bag by hand, from the first cut to the last stitch.',
+    shopText: 'We are a family leather shop in the old medina of Marrakech. We choose every hide ourselves and make each bag by hand, from the first cut to the last stitch.',
     shipAll: 'We ship to every country in the world.',
     shopAlt: 'The front of our leather shop, with bags and slippers on display',
     mapAlt: 'Satellite map showing our shop next to the Ben Youssef Madrasa',
@@ -81,16 +87,18 @@ window.TEXTS = {
     msgDay: 'Day', msgFirstDay: 'Day of the first trip', msgHour: 'Hour', msgPeople: 'People', msgPlace: 'Staying at',
     msgPrice: 'Price', msgQuantity: 'Quantity', msgBag: 'bag',
     msgPackage: 'package', msgShipping: 'Shipping is not included.', msgName: 'Name', msgAddress: 'Ship to',
+    msgRidePrice: 'How much is the transport?',
     msgCustom: 'Hello, I want to customize a bag.',
     msgHello: 'Hello,',
     msgReview: 'Hello, here is my review:', msgStars: 'Stars'
   },
 
   fr: {
-    title: 'Marrakech Leather : excursions, transport et sacs faits main',
+    title: 'I am not a tourist guide : excursions, transport et sacs faits main',
     skip: 'Aller aux excursions',
     trips: 'Excursions', rides: 'Transport', bags: 'Sacs', packs: 'Formules d’excursions',
-    pictures: 'Photos', reviews: 'Avis', questions: 'Questions', shop: 'La boutique',
+    pictures: 'Photos', reviews: 'Avis', questions: 'Questions', shop: 'Boutique et adresse',
+    menu: 'Menu', home: 'Accueil',
     language: 'Langue', currency: 'Monnaie', main: 'Principal',
     basketCount: 'Votre panier : {n}',
 
@@ -101,7 +109,7 @@ window.TEXTS = {
 
     tripsLead: 'Où voulez-vous aller ?',
     half: 'Demi-journée', full: 'Journée entière',
-    perPerson: 'par personne', perCar: 'par voiture',
+    perPerson: 'par personne',
     book: 'Réserver',
 
     packsLead: 'Plusieurs choses en un seul prix.',
@@ -112,14 +120,19 @@ window.TEXTS = {
     fullNote: 'Les jours barrés sont complets.', fullDay: 'complet',
     needDay: 'Choisissez un jour', needHour: 'Choisissez une heure', needBoth: 'Choisissez un jour et une heure',
     people: 'Personnes', less: 'Une de moins', more: 'Une de plus',
-    place: 'Où logez-vous ?', needPlace: 'Écrivez où vous logez.',
+    place: 'Où logez-vous ?', needPlace: 'Écrivez où vous logez ou ajoutez votre position.',
     who: 'Votre nom complet', needWho: 'Écrivez votre nom.',
-    from: 'Départ', fromAsk: 'Départ : où êtes-vous ?', needFrom: 'Écrivez où vous êtes.',
+    from: 'Départ', fromAsk: 'Départ : où êtes-vous ?', needFrom: 'Écrivez où vous êtes ou ajoutez votre position.',
     to: 'Arrivée', toAsk: 'Arrivée : où allez-vous ?', needTo: 'Écrivez où vous allez.',
-    hint_hotel: 'Hôtel ou riad', hint_airport: 'Aéroport et numéro de vol', hint_there: 'Camp, hôtel ou adresse',
+    hint_place: 'Hôtel ou riad', hint_from: 'Hôtel, riad, aéroport…', hint_to: 'Nom du lieu',
+    spot: 'Ma position sur Google Maps', spotWait: 'Nous vous cherchons…',
+    spotDone: 'Votre position est ajoutée.', spotSee: 'La voir sur Google Maps', spotRemove: 'Retirer votre position',
+    spotFail: 'Nous n’avons pas pu obtenir votre position. Autorisez-la sur votre téléphone ou écrivez le nom du lieu.',
     add: 'Ajouter au panier', added: 'Ajouté',
 
-    ridesLead: 'Prix par voiture, pas par personne.',
+    ridesLead: 'D’où, vers où, et quand ?',
+    ridePrice: 'Nous vous donnons le prix sur WhatsApp.',
+    rideApart: 'Le transport n’est pas dans ce total : nous vous donnons son prix sur WhatsApp.',
 
     bagsLead: 'Cousus main dans notre boutique.',
     photoOf: '{name}, photo {n}',
@@ -144,7 +157,7 @@ window.TEXTS = {
     faq: [
       ['Comment payer ?', 'Vous ne payez pas sur ce site. Votre commande s’ouvre dans WhatsApp et nous convenons du paiement avec vous là-bas.'],
       ['Quand ma réservation est-elle confirmée ?', 'Quand nous vous répondons sur WhatsApp. Dans le calendrier, les jours déjà complets sont barrés.'],
-      ['Venez-vous me chercher à l’hôtel ?', 'Écrivez le nom de votre hôtel ou riad en réservant. Nous confirmons le lieu et l’heure du rendez-vous sur WhatsApp.'],
+      ['Venez-vous me chercher à l’hôtel ?', 'Écrivez le nom de votre hôtel ou riad en réservant, ou ajoutez votre position sur Google Maps. Nous confirmons le lieu et l’heure du rendez-vous sur WhatsApp.'],
       ['Puis-je changer de jour ou annuler ?', 'Écrivez-nous sur WhatsApp le plus tôt possible et nous chercherons un autre jour avec vous.'],
       ['Envoyez-vous les sacs à l’étranger ?', 'Oui, nous livrons dans tous les pays du monde. La livraison n’est pas comprise dans le prix du sac : nous en convenons avec vous sur WhatsApp, selon votre pays.'],
       ['Mon sac sera-t-il comme sur la photo ?', 'Très proche, mais jamais identique. Chaque peau est différente, il n’y a donc pas deux sacs pareils.']
@@ -155,7 +168,7 @@ window.TEXTS = {
     howWasIt: 'Comment était-ce ?', yourName: 'Votre nom',
     sendReview: 'Envoyer sur WhatsApp', needReview: 'Choisissez vos étoiles et écrivez quelques mots.',
 
-    shopText: 'Marrakech Leather est une boutique de cuir familiale dans l’ancienne médina de Marrakech. Nous choisissons chaque peau nous-mêmes et faisons chaque sac à la main, de la première coupe au dernier point.',
+    shopText: 'Nous sommes une boutique de cuir familiale dans l’ancienne médina de Marrakech. Nous choisissons chaque peau nous-mêmes et faisons chaque sac à la main, de la première coupe au dernier point.',
     shipAll: 'Nous livrons dans tous les pays du monde.',
     shopAlt: 'La devanture de notre boutique de cuir, avec des sacs et des babouches',
     mapAlt: 'Vue satellite de notre boutique, à côté de la médersa Ben Youssef',
@@ -167,16 +180,18 @@ window.TEXTS = {
     msgDay: 'Jour', msgFirstDay: 'Jour de la première excursion', msgHour: 'Heure', msgPeople: 'Personnes', msgPlace: 'Logement',
     msgPrice: 'Prix', msgQuantity: 'Quantité', msgBag: 'sac',
     msgPackage: 'formule', msgShipping: 'La livraison n’est pas comprise.', msgName: 'Nom', msgAddress: 'Livrer à',
+    msgRidePrice: 'Quel est le prix du transport ?',
     msgCustom: 'Bonjour, je voudrais personnaliser un sac.',
     msgHello: 'Bonjour,',
     msgReview: 'Bonjour, voici mon avis :', msgStars: 'Étoiles'
   },
 
   es: {
-    title: 'Marrakech Leather: excursiones, transporte y bolsos hechos a mano',
+    title: 'I am not a tourist guide: excursiones, transporte y bolsos hechos a mano',
     skip: 'Ir a las excursiones',
     trips: 'Excursiones', rides: 'Transporte', bags: 'Bolsos', packs: 'Paquetes de excursiones',
-    pictures: 'Fotos', reviews: 'Opiniones', questions: 'Preguntas', shop: 'La tienda',
+    pictures: 'Fotos', reviews: 'Opiniones', questions: 'Preguntas', shop: 'Tienda y ubicación',
+    menu: 'Menú', home: 'Inicio',
     language: 'Idioma', currency: 'Moneda', main: 'Principal',
     basketCount: 'Tu cesta: {n}',
 
@@ -187,7 +202,7 @@ window.TEXTS = {
 
     tripsLead: '¿Adónde quieres ir?',
     half: 'Medio día', full: 'Día completo',
-    perPerson: 'por persona', perCar: 'por coche',
+    perPerson: 'por persona',
     book: 'Reservar',
 
     packsLead: 'Varias cosas en un solo precio.',
@@ -198,14 +213,19 @@ window.TEXTS = {
     fullNote: 'Los días tachados están llenos.', fullDay: 'lleno',
     needDay: 'Elige un día', needHour: 'Elige una hora', needBoth: 'Elige un día y una hora',
     people: 'Personas', less: 'Una menos', more: 'Una más',
-    place: '¿Dónde te alojas?', needPlace: 'Escribe dónde te alojas.',
+    place: '¿Dónde te alojas?', needPlace: 'Escribe dónde te alojas o añade tu ubicación.',
     who: 'Tu nombre completo', needWho: 'Escribe tu nombre.',
-    from: 'Desde', fromAsk: 'Desde: ¿dónde estás?', needFrom: 'Escribe dónde estás.',
+    from: 'Desde', fromAsk: 'Desde: ¿dónde estás?', needFrom: 'Escribe dónde estás o añade tu ubicación.',
     to: 'Hasta', toAsk: 'Hasta: ¿adónde vas?', needTo: 'Escribe adónde vas.',
-    hint_hotel: 'Hotel o riad', hint_airport: 'Aeropuerto y número de vuelo', hint_there: 'Campamento, hotel o dirección',
+    hint_place: 'Hotel o riad', hint_from: 'Hotel, riad, aeropuerto…', hint_to: 'Nombre del lugar',
+    spot: 'Mi ubicación en Google Maps', spotWait: 'Buscándote…',
+    spotDone: 'Tu ubicación está añadida.', spotSee: 'Verla en Google Maps', spotRemove: 'Quitar tu ubicación',
+    spotFail: 'No hemos podido obtener tu ubicación. Permítela en tu teléfono o escribe el nombre del lugar.',
     add: 'Añadir a la cesta', added: 'Añadido',
 
-    ridesLead: 'Precio por coche, no por persona.',
+    ridesLead: '¿Desde dónde, hasta dónde y cuándo?',
+    ridePrice: 'Te decimos el precio por WhatsApp.',
+    rideApart: 'El transporte no está en este total: te decimos su precio por WhatsApp.',
 
     bagsLead: 'Cosidos a mano en nuestra tienda.',
     photoOf: '{name}, foto {n}',
@@ -230,7 +250,7 @@ window.TEXTS = {
     faq: [
       ['¿Cómo pago?', 'En esta web no se paga. Tu pedido se abre en WhatsApp y allí acordamos el pago contigo.'],
       ['¿Cuándo está confirmada mi reserva?', 'Cuando te respondemos por WhatsApp. En el calendario, los días que ya están llenos aparecen tachados.'],
-      ['¿Me recogéis en el hotel?', 'Escribe el nombre de tu hotel o riad al reservar. Confirmamos el lugar y la hora por WhatsApp.'],
+      ['¿Me recogéis en el hotel?', 'Escribe el nombre de tu hotel o riad al reservar, o añade tu ubicación en Google Maps. Confirmamos el lugar y la hora por WhatsApp.'],
       ['¿Puedo cambiar el día o cancelar?', 'Escríbenos por WhatsApp lo antes posible y buscamos otro día contigo.'],
       ['¿Enviáis bolsos a otros países?', 'Sí, enviamos a todos los países del mundo. El envío no está en el precio del bolso: lo acordamos contigo por WhatsApp, según tu país.'],
       ['¿Mi bolso será como el de la foto?', 'Muy parecido, pero nunca igual. Cada piel es distinta, así que no hay dos bolsos iguales.']
@@ -241,7 +261,7 @@ window.TEXTS = {
     howWasIt: '¿Qué tal fue?', yourName: 'Tu nombre',
     sendReview: 'Enviar por WhatsApp', needReview: 'Elige tus estrellas y escribe unas palabras.',
 
-    shopText: 'Marrakech Leather es una tienda de cuero familiar en la antigua medina de Marrakech. Elegimos cada piel nosotros mismos y hacemos cada bolso a mano, del primer corte a la última puntada.',
+    shopText: 'Somos una tienda de cuero familiar en la antigua medina de Marrakech. Elegimos cada piel nosotros mismos y hacemos cada bolso a mano, del primer corte a la última puntada.',
     shipAll: 'Enviamos a todos los países del mundo.',
     shopAlt: 'La fachada de nuestra tienda de cuero, con bolsos y babuchas',
     mapAlt: 'Mapa de satélite con nuestra tienda junto a la madrasa Ben Youssef',
@@ -253,6 +273,7 @@ window.TEXTS = {
     msgDay: 'Día', msgFirstDay: 'Día de la primera excursión', msgHour: 'Hora', msgPeople: 'Personas', msgPlace: 'Alojamiento',
     msgPrice: 'Precio', msgQuantity: 'Cantidad', msgBag: 'bolso',
     msgPackage: 'paquete', msgShipping: 'El envío no está incluido.', msgName: 'Nombre', msgAddress: 'Enviar a',
+    msgRidePrice: '¿Cuánto cuesta el transporte?',
     msgCustom: 'Hola, quiero personalizar un bolso.',
     msgHello: 'Hola,',
     msgReview: 'Hola, esta es mi opinión:', msgStars: 'Estrellas'

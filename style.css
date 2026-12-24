@@ -1,4 +1,4 @@
-/* Marrakech Leather. Aref Ruqaa for headings and numbers, Jost for reading, thin lines between things. */
+/* Aref Ruqaa for headings and numbers, Jost for reading, thin lines between things. */
 @font-face{font-family:"Aref Ruqaa";src:url(fonts/aref-ruqaa-400.woff2) format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:Jost;src:url(fonts/jost-400-500.woff2) format("woff2");font-weight:400 500;font-display:swap}
 
@@ -54,7 +54,8 @@ a,button,select,label,summary{touch-action:manipulation} /* quick taps never zoo
 
 /* Head */
 .top{position:sticky;top:0;z-index:5;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:4px 24px;padding:14px var(--side);background:var(--bg);border-bottom:1px solid var(--line)}
-.top nav{display:flex;gap:0 28px}
+.top nav{display:flex;align-items:center;gap:0 28px}
+#burger{margin:0 -10px 0 -12px}
 .top nav a,.brand{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;text-decoration:none}
 .brand{font:400 34px/1 var(--disp);padding-bottom:var(--sit);white-space:nowrap}
 .tools,.tools div{display:flex;align-items:center}
@@ -77,7 +78,7 @@ h1 span{display:block}
 main :is(a,button,input,select,textarea,summary,h3,[data-p]){scroll-margin-top:var(--pinned)} /* never brought into view under that name */
 main>section::after{content:"";display:block;height:clamp(64px,7vw,96px)} /* inside the part, so its name stays to the very end */
 .part{max-width:1280px;margin:0 auto;padding:0 var(--side)}
-.name{position:sticky;top:0;z-index:6;display:grid;place-items:center;width:max-content;min-width:300px;height:72px;margin:0 auto;padding:0 20px var(--sit);background:var(--bg);font-size:42px;line-height:1;white-space:nowrap}
+.name{position:sticky;top:0;z-index:6;display:grid;place-items:center;width:max-content;min-width:400px;height:72px;margin:0 auto;padding:0 12px var(--sit);background:var(--bg);font-size:clamp(34px,3.4vw,42px);line-height:1;white-space:nowrap}
 .top:has(.brand:focus-visible){z-index:7}
 .lead{margin:10px 0 46px;color:var(--mut);font-size:20px;text-align:center;text-wrap:balance}
 .row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:52px 0;margin:0 calc(var(--gap)*-1)}
@@ -108,7 +109,7 @@ article h3{margin:18px 0 12px}
 /* Booking */
 .band{padding:44px 0 48px;border:solid var(--line);border-width:1px 0}
 .row+.band{margin-top:58px}
-.side[data-p]{display:flex;flex-direction:column;gap:12px}
+.side[data-p=photos]{display:flex;flex-direction:column;gap:12px}
 .side img{flex:1 1 0;width:100%;height:0;object-fit:cover}
 .when,.form{display:flex;flex-direction:column;gap:26px}
 .when h3{margin-top:-5px}
@@ -116,7 +117,7 @@ article h3{margin:18px 0 12px}
 @keyframes arrive{from{color:var(--red);transform:translateX(-10px)}}
 .label,.line span{color:var(--mut)}
 .label{margin-bottom:10px}
-.lost>.label,.lost>span{color:var(--red)}
+.lost>.label,.lost>span,.lost>.line>span{color:var(--red)}
 .lost input{border-color:var(--red)}
 .month{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
 .days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px 0;align-content:start;justify-items:center;min-height:337px}
@@ -144,19 +145,19 @@ article h3{margin:18px 0 12px}
 .big{font-size:clamp(56px,25cqw,92px);white-space:nowrap}
 .warn{color:var(--red)}
 .warn:empty{display:none}
+[data-p=later]{margin-top:6px}
+
+/* Where the visitor is: a name, or their place on Google Maps */
+.where{display:grid;justify-items:start;gap:14px}
+.where .line{width:100%}
+.where .pill{padding:0 24px 0 18px;text-wrap:balance}
+.here{display:flex;align-items:center;gap:12px;width:100%;padding:6px 0;border-bottom:1px solid var(--ink)}
+.here>svg{flex:none;color:var(--red)}
+.here a{display:block;width:max-content;max-width:100%;padding:2px 0 8px}
+.here .round{flex:none;margin:0 -12px 0 auto}
 
 /* Transport */
-#rideList{container-type:inline-size}
-#rideList li{flex-wrap:wrap;justify-content:flex-end;gap:4px 14px;padding:17px 0}
-#rideList li:first-child{border-top:0;padding-top:0}
-#rideList span:first-child{flex:1 1 6.6em}
-#rideList .num{padding-bottom:var(--sit);font-size:32px;white-space:nowrap}
-#rideList .pill{min-height:44px;padding:0 18px;font-size:16px}
-#rideList [aria-current=true]>span:first-child{color:var(--red)}
-@container (max-width:340px){ /* little room: the name on its own line, in every row */
-  #rideList li{justify-content:space-between}
-  #rideList li>span:first-child{flex-basis:100%}
-}
+.ways{display:grid;align-content:start;gap:34px}
 
 /* Bags */
 .shot{width:100%;height:322px;background:var(--soft)}
@@ -171,7 +172,7 @@ article h3{margin:18px 0 12px}
 .bags .pill{margin-top:auto}
 .own~p{margin-bottom:28px}
 
-/* The basket: a circle that never leaves the page, and the sheet it opens */
+/* The basket: a circle that never leaves the page. It opens a sheet on the right, the menu one on the left. */
 .fab{position:fixed;right:24px;bottom:24px;z-index:8;display:grid;place-items:center;width:68px;height:68px;padding:0;border:0;border-radius:50%;background:var(--ink);color:var(--bg);box-shadow:0 0 0 2px var(--bg),0 8px 26px rgba(25,17,11,.32);transition:background-color .2s}
 .fab span{position:absolute;right:-5px;top:-5px;min-width:28px;height:28px;padding:0 5px;border:2px solid var(--bg);border-radius:999px;background:var(--red);color:#fff;font-size:15px;font-weight:500;line-height:24px;text-align:center}
 .fab span:empty{display:none}
@@ -180,14 +181,22 @@ article h3{margin:18px 0 12px}
 .fab.bump{animation:bump .5s}
 @keyframes bump{40%{transform:scale(1.16)}}
 html:has(dialog[open]){overflow:hidden}
-#basket{width:min(480px,100%);height:100%;max-width:none;max-height:none;margin:0 0 0 auto;padding:0;border:0;background:var(--bg);color:var(--ink);overscroll-behavior:contain}
-#basket[open]{animation:come .3s ease-out}
-@keyframes come{from{transform:translateX(100%)}}
-#basket::backdrop{background:rgba(25,17,11,.5)}
+.drawer{--from:100%;width:min(480px,100%);height:100%;max-width:none;max-height:none;margin:0 0 0 auto;padding:0;border:0;background:var(--bg);color:var(--ink);overscroll-behavior:contain}
+.drawer.left{--from:-100%;width:min(400px,88%);margin:0 auto 0 0}
+.drawer[open]{animation:come .3s ease-out}
+@keyframes come{from{transform:translateX(var(--from))}}
+.drawer::backdrop{background:rgba(25,17,11,.5)}
 .sheet{padding:0 32px 40px}
 .head{position:sticky;top:0;z-index:1;display:flex;align-items:center;justify-content:space-between;height:84px;margin-bottom:10px;background:var(--bg)}
 .head h2{padding-bottom:var(--sit);line-height:1}
 .head .round{margin-right:-10px}
+.left .head{flex-direction:row-reverse;justify-content:flex-end;gap:12px}
+.left .head .round{margin:0 0 0 -10px}
+#menu li{border-top:1px solid var(--line)}
+#menu li:last-child{border-bottom:1px solid var(--line)}
+#menu li a{display:flex;align-items:center;min-height:56px;padding-bottom:var(--sit);font:400 27px/1 var(--disp);text-decoration:none;transition:color .2s}
+#menu li a:active{color:var(--red)}
+@media(hover:hover){#menu li a:hover{color:var(--red)}}
 #lines li{align-items:flex-start;padding:16px 0}
 #lines li:last-child{border-bottom:1px solid var(--line)}
 #lines div{flex:1;min-width:0;overflow-wrap:break-word}
@@ -201,7 +210,7 @@ html:has(dialog[open]){overflow:hidden}
 #checkout{display:grid;gap:18px;padding-top:26px;container-type:inline-size}
 #checkout .big{margin:-14px 0 8px}
 #orders{display:grid;gap:12px}
-#orders a:has(.num){padding:6px 24px;text-align:left}
+#orders.both a{justify-content:flex-start;padding:6px 24px;text-align:left}
 #orders .num{margin-left:auto;padding-bottom:var(--sit);font-size:26px;white-space:nowrap}
 #orders small{font-size:15px}
 #sent{padding:16px 18px 8px;border:1px solid var(--line)}
@@ -243,7 +252,8 @@ html:has(dialog[open]){overflow:hidden}
 /* Shop */
 .place>img{width:100%;height:100%;min-height:340px;object-fit:cover}
 .place>div{display:flex;flex-direction:column;align-items:flex-start;gap:18px}
-.place>div .pill{margin-top:auto}
+.write{display:flex;flex-wrap:wrap;gap:12px;margin-top:auto}
+.write .label{flex:1 0 100%;margin:0}
 .map{position:relative;display:block;min-height:340px}
 .map img{width:100%;height:100%;object-fit:cover;object-position:49% 55%}
 .map .pill{position:absolute;left:50%;bottom:20px;transform:translateX(-50%);white-space:nowrap}
@@ -251,7 +261,9 @@ html:has(dialog[open]){overflow:hidden}
 /* Foot */
 footer{display:grid;justify-items:center;gap:18px;padding:40px var(--side) 48px;border-top:1px solid var(--line);text-align:center}
 footer nav{display:flex;flex-wrap:wrap;justify-content:center;gap:0 28px}
-footer nav a,#phone{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;text-decoration:none}
+footer nav a{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;text-decoration:none}
+.phones{display:flex;flex-wrap:wrap;justify-content:center;gap:14px 44px}
+.phones a{display:grid;text-decoration:none}
 footer details{max-width:70ch}
 footer summary{min-height:44px;padding:9px 0;cursor:pointer}
 
@@ -265,12 +277,22 @@ footer summary{min-height:44px;padding:9px 0;cursor:pointer}
 #view .round{width:56px;height:56px;color:inherit}
 #viewClose{position:absolute;right:8px;top:6px;z-index:1}
 
-/* Middle widths: a tablet, or a window beside another */
+/* Little room in the head: the three lines lead everywhere */
+@media(max-width:1279px){.top nav a{display:none}}
+
+/* Middle widths: a tablet, or a window beside another. The shop's name stays at the top,
+   then the name of each part, always with the three lines beside it. */
 @media(max-width:1099px){
   :root{--side:28px;--gap:18px;--pinned:80px}
-  .top{position:static;grid-template-columns:auto auto;justify-content:space-between}
-  .brand{order:-1;grid-column:1/-1;justify-self:center}
-  .name{width:auto;min-width:0;height:61px;margin:0 calc(var(--side)*-1);border-bottom:1px solid var(--line);font-size:clamp(25px,8vw,36px)}
+  .top,.top nav{display:contents}
+  #burger{position:fixed;left:calc(var(--side) - 12px);top:8px;z-index:8;margin:0}
+  .brand,.name{--em:8.9;font-size:min(36px,8vw,calc((100vw - 104px)/var(--em)))} /* em: how wide the longest name is */
+  .brand{--em:11.6;position:sticky;top:0;z-index:5;display:flex;height:61px;border-bottom:1px solid var(--line);background:var(--bg)}
+  .brand:focus-visible{z-index:7}
+  .tools{justify-content:center;padding:8px 12px 0}
+  .name{width:auto;min-width:0;height:61px;margin:0 calc(var(--side)*-1);padding:0 0 var(--sit);border-bottom:1px solid var(--line)}
+  :lang(fr) #packs .name{--em:10}
+  :lang(es) #packs .name{--em:11}
   #pictures .name{margin:0}
   .lead{margin:22px 0 36px}
   article h3{font-size:clamp(26px,3.6vw,36px)}
@@ -279,8 +301,9 @@ footer summary{min-height:44px;padding:9px 0;cursor:pointer}
   .packs li>div:first-child{flex:1 0 100%}
   .packs .cost{text-align:left}
   .panel,.place{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .panel>.side[data-p]{display:none}
-  .panel>#rideList,.place>.map{grid-column:1/-1}
+  .panel>[data-p=photos]{display:none}
+  .panel>.ways,.place>.map{grid-column:1/-1}
+  .ways{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 calc(var(--gap)*2)}
   .panel>.when,.place>.map{border-left-color:transparent}
   .map img{height:380px}
 }
@@ -288,8 +311,7 @@ footer summary{min-height:44px;padding:9px 0;cursor:pointer}
 /* Phone */
 @media(max-width:699px){
   :root{--side:20px}
-  .top{grid-template-columns:minmax(0,1fr);justify-items:center;padding:14px 12px 10px}
-  .row,.packs,.panel,.place{grid-template-columns:minmax(0,1fr);margin-inline:0;row-gap:56px}
+  .row,.packs,.panel,.place,.ways{grid-template-columns:minmax(0,1fr);margin-inline:0;row-gap:56px}
   .row>*{padding:0;border-left:0}
   .frame{margin-top:48px}
   article h3{font-size:36px}
@@ -298,13 +320,7 @@ footer summary{min-height:44px;padding:9px 0;cursor:pointer}
   .packs>img{min-height:0;aspect-ratio:4/3}
   .packs li:first-child{border-top:0}
   .panel{row-gap:34px}
-  /* Transport first asks from where to where, then the day */
-  [data-panel=ride]{row-gap:26px}
-  [data-panel=ride]>.when,[data-panel=ride]>.form{display:contents}
-  [data-panel=ride] h3{margin-top:12px}
-  [data-panel=ride] .line{order:1}
-  [data-panel=ride] :is([data-p=day],[data-p=hour]){order:2}
-  [data-panel=ride]>.form>:not(.line){order:3}
+  .ways{row-gap:30px}
   .shot.own{height:322px}
   .strip img,.strip video{height:340px}
   .place>img,.map{min-height:0}
@@ -312,6 +328,8 @@ footer summary{min-height:44px;padding:9px 0;cursor:pointer}
   .fab{right:16px;bottom:16px;width:64px;height:64px}
   .sheet{padding:0 var(--side) 40px}
   .head{height:72px}
+  .left .head{height:61px}
+  .left .head .round{margin-left:-12px}
   #view[open]{grid-template-columns:1fr 1fr;grid-template-rows:minmax(0,1fr) auto}
   #view figure{grid-column:1/-1;grid-row:1;padding:60px 0 0}
   #view .round[data-view]{justify-self:center;margin:6px 0 14px}
