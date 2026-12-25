@@ -38,6 +38,8 @@ window.SHOP = {
     '2027-01-16', '2027-01-17', '2027-01-23', '2027-01-30', '2027-02-06', '2027-02-14'],
 
   // Price for one person. photo stands on the card, photos beside the calendar.
+  // hours are written from 00:00 to 23:59, as here. The page shows them with AM and PM.
+  // What the page of each trip tells and shows is in details.js.
   trips: [
     {
       id: 'agafay',
@@ -221,6 +223,33 @@ window.SHOP = {
     ['Frontierofficial', 'https://www.flickr.com/photos/frontierofficial/17057642392'],
     ['Mark Hillary', 'https://www.flickr.com/photos/markhillary/4141692568'],
     ['Wrote', 'https://www.flickr.com/photos/wrote/2624444518'],
-    ['yeowatzup', 'https://www.flickr.com/photos/yeowatzup/8141936828']
+    ['yeowatzup', 'https://www.flickr.com/photos/yeowatzup/8141936828'],
+    ['Scott Presly', 'https://www.flickr.com/photos/kodok/7963737756'],
+    ['Davide Palmisano', 'https://www.flickr.com/photos/davidetx/11058332685'],
+    ['Anja Disseldorp', 'https://www.flickr.com/photos/jadis1958/5450988185'],
+    ['Jonathan', 'https://www.flickr.com/photos/jon_bedford/8283885027'],
+    ['Miquel C.', 'https://www.flickr.com/photos/shht/2617665457'],
+    ['Maureen', 'https://www.flickr.com/photos/amerune/537640806'],
+    ['Mickaël T.', 'https://www.flickr.com/photos/mickaeltr/15843953048'],
+    ['jsemidey26', 'https://www.flickr.com/photos/jsemidey/3323148892'],
+    ['Jason Rogers', 'https://www.flickr.com/photos/restlessglobetrotter/8161698640'],
+    ['YoTuT', 'https://www.flickr.com/photos/yotut/5422809520'],
+    ['Juan Antonio F. Segal', 'https://www.flickr.com/photos/jafsegal/18664136292'],
+    ['fredsharples', 'https://www.flickr.com/photos/ballena/53216847'],
+    ['Juan Antonio F. Segal', 'https://www.flickr.com/photos/jafsegal/18046205124'],
+    ['C Henrik Anderson', 'https://www.flickr.com/photos/hemflock/2980446183'],
+    ['Frontierofficial', 'https://www.flickr.com/photos/frontierofficial/16587780037'],
+    ['Neeta Lind', 'https://www.flickr.com/photos/neeta_lind/14967060111'],
+    ['Nick Saltmarsh', 'https://www.flickr.com/photos/nsalt/3347965106'],
+    ['Mickaël T.', 'https://www.flickr.com/photos/mickaeltr/16031356085'],
+    ['Julia Maudlin', 'https://www.flickr.com/photos/juliamaudlin/15238651632'],
+    ['Jason Rogers', 'https://www.flickr.com/photos/restlessglobetrotter/8161665915'],
+    ['Jason Rogers', 'https://www.flickr.com/photos/restlessglobetrotter/8161707869'],
+    ['Tracy Hunter', 'https://www.flickr.com/photos/tracyhunter/17052422376'],
+    ['Juan Antonio F. Segal', 'https://www.flickr.com/photos/jafsegal/18547088720'],
+    ['Dale Harvey', 'https://www.flickr.com/photos/daleharvey/1139431402'],
+    ['yeowatzup', 'https://www.flickr.com/photos/yeowatzup/8141942154'],
+    ['Tracy Hunter', 'https://www.flickr.com/photos/tracyhunter/17078390245'],
+    ['Jean & Nathalie', 'https://www.flickr.com/photos/jries/1713905453']
   ]
 };

@@ -18,6 +18,8 @@ window.TEXTS = {
     half: 'Half day', full: 'Full day',
     perPerson: 'per person',
     book: 'Book',
+    details: 'Details', dayTitle: 'The day, step by step', knowTitle: 'Good to know',
+    departs: 'Departure: {h}', bookNext: 'Next you choose the day, the hour and how many people you are.',
 
     packsLead: 'Several things in one price.',
     apart: '{p} if you book them one by one',
@@ -26,6 +28,8 @@ window.TEXTS = {
     monthBefore: 'Month before', monthAfter: 'Month after',
     fullNote: 'Crossed-out days are full.', fullDay: 'full',
     needDay: 'Choose a day', needHour: 'Choose an hour', needBoth: 'Choose a day and an hour',
+    needTime: 'Choose the time', needHalf: 'Choose AM or PM', late: 'This time has already passed today. Choose a later one.',
+    hourWord: 'Hour', minuteWord: 'Minutes', minuteShort: 'Min', am: 'morning', pm: 'afternoon, evening',
     people: 'People', less: 'One less', more: 'One more',
     place: 'Where are you staying?', needPlace: 'Write where you are staying, or add your location.',
     who: 'Your full name', needWho: 'Write your name.',
@@ -61,6 +65,19 @@ window.TEXTS = {
     picturesLead: 'On the road and in the shop.',
     before: 'Previous', after: 'Next', close: 'Close', play: 'Play the video', open: 'Open: {name}',
 
+    howTitle: 'How it works', gotIt: 'Got it',
+    howEnd: 'Then open the basket, the circle at the bottom, and send your order on WhatsApp.',
+    how: {
+      trips: ['Press Details under the excursion you like.', 'Look at the pictures and read how the day goes.', 'Press Book at the end of the page.', 'Choose the day and the hour.', 'Write where you are staying and your name. Choose how many people you are.', 'Press Add to basket.'],
+      packs: ['Press Details under the package you like.', 'Look at the pictures and read what is in it.', 'Press Book at the end of the page.', 'Choose the day and the hour.', 'Write where you are staying and your name. Choose how many people you are.', 'Press Add to basket.'],
+      rides: ['From: write where you are, or press the Google Maps button.', 'To: write the name of the place you are going to.', 'Choose the day.', 'Choose the time: the hour, the minutes, then AM or PM.', 'Choose how many people.', 'Press Add to basket.'],
+      bags: ['Press the small photos to see the bag up close.', 'Press Add to basket.', 'Want another hide, size or strap? Press Customize your bag and write to us.'],
+      pictures: ['Slide the row to the left with your finger, or press the arrows.', 'Press a picture to see it large.', 'Press the triangle to play the film of our shop.'],
+      questions: ['Press a question to read the answer.', 'Your question is not here? Write to us on WhatsApp: the buttons are in Shop and location.'],
+      reviews: ['Press the stars: one is bad, five is very good.', 'Write how it was, and your name.', 'Press Send it on WhatsApp. Your review is written there: press send.'],
+      shop: ['Press Open in Google Maps: it shows you the way to our shop.', 'Or write to us on WhatsApp: one button for excursions and transport, one for bags.']
+    },
+
     faq: [
       ['How do I pay?', 'You don’t pay on this website. Your order opens in WhatsApp and we agree the payment with you there.'],
       ['When is my booking confirmed?', 'When we answer you on WhatsApp. In the calendar, the days that are already full are crossed out.'],
@@ -84,7 +101,7 @@ window.TEXTS = {
     credits: 'Photo credits', creditsText: 'From Flickr, cropped, under the licence',
 
     msgOrder: 'Hello, I would like to order:', msgBook: 'Hello, I would like to book:',
-    msgDay: 'Day', msgFirstDay: 'Day of the first trip', msgHour: 'Hour', msgPeople: 'People', msgPlace: 'Staying at',
+    msgDay: 'Day', msgFirstDay: 'Day of the first trip', msgHour: 'Time', msgPeople: 'People', msgPlace: 'Staying at',
     msgPrice: 'Price', msgQuantity: 'Quantity', msgBag: 'bag',
     msgPackage: 'package', msgShipping: 'Shipping is not included.', msgName: 'Name', msgAddress: 'Ship to',
     msgRidePrice: 'How much is the transport?',
@@ -111,6 +128,8 @@ window.TEXTS = {
     half: 'Demi-journée', full: 'Journée entière',
     perPerson: 'par personne',
     book: 'Réserver',
+    details: 'Détails', dayTitle: 'La journée, étape par étape', knowTitle: 'Bon à savoir',
+    departs: 'Départ : {h}', bookNext: 'Ensuite, vous choisissez le jour, l’heure et combien vous êtes.',
 
     packsLead: 'Plusieurs choses en un seul prix.',
     apart: '{p} si vous les réservez une par une',
@@ -119,6 +138,8 @@ window.TEXTS = {
     monthBefore: 'Mois précédent', monthAfter: 'Mois suivant',
     fullNote: 'Les jours barrés sont complets.', fullDay: 'complet',
     needDay: 'Choisissez un jour', needHour: 'Choisissez une heure', needBoth: 'Choisissez un jour et une heure',
+    needTime: 'Choisissez l’heure', needHalf: 'Choisissez AM ou PM', late: 'Cette heure est déjà passée aujourd’hui. Choisissez-en une plus tard.',
+    hourWord: 'Heure', minuteWord: 'Minutes', minuteShort: 'Min', am: 'matin', pm: 'après-midi, soir',
     people: 'Personnes', less: 'Une de moins', more: 'Une de plus',
     place: 'Où logez-vous ?', needPlace: 'Écrivez où vous logez ou ajoutez votre position.',
     who: 'Votre nom complet', needWho: 'Écrivez votre nom.',
@@ -153,6 +174,19 @@ window.TEXTS = {
 
     picturesLead: 'Sur la route et à la boutique.',
     before: 'Précédente', after: 'Suivante', close: 'Fermer', play: 'Lire la vidéo', open: 'Ouvrir : {name}',
+
+    howTitle: 'Comment faire', gotIt: 'C’est compris',
+    howEnd: 'Ensuite, ouvrez le panier, le cercle en bas, et envoyez votre commande sur WhatsApp.',
+    how: {
+      trips: ['Appuyez sur Détails sous l’excursion qui vous plaît.', 'Regardez les photos et lisez comment se passe la journée.', 'Appuyez sur Réserver à la fin de la page.', 'Choisissez le jour et l’heure.', 'Écrivez où vous logez et votre nom. Choisissez combien vous êtes.', 'Appuyez sur Ajouter au panier.'],
+      packs: ['Appuyez sur Détails sous la formule qui vous plaît.', 'Regardez les photos et lisez ce qu’elle contient.', 'Appuyez sur Réserver à la fin de la page.', 'Choisissez le jour et l’heure.', 'Écrivez où vous logez et votre nom. Choisissez combien vous êtes.', 'Appuyez sur Ajouter au panier.'],
+      rides: ['Départ : écrivez où vous êtes ou appuyez sur le bouton Google Maps.', 'Arrivée : écrivez le nom du lieu où vous allez.', 'Choisissez le jour.', 'Choisissez l’heure : l’heure, les minutes, puis AM ou PM.', 'Choisissez combien vous êtes.', 'Appuyez sur Ajouter au panier.'],
+      bags: ['Appuyez sur les petites photos pour voir le sac de près.', 'Appuyez sur Ajouter au panier.', 'Envie d’une autre peau, taille ou anse ? Appuyez sur Personnaliser votre sac et écrivez-nous.'],
+      pictures: ['Faites glisser la rangée vers la gauche avec le doigt, ou appuyez sur les flèches.', 'Appuyez sur une photo pour la voir en grand.', 'Appuyez sur le triangle pour voir le film de notre boutique.'],
+      questions: ['Appuyez sur une question pour lire la réponse.', 'Votre question n’y est pas ? Écrivez-nous sur WhatsApp : les boutons sont dans Boutique et adresse.'],
+      reviews: ['Appuyez sur les étoiles : une, c’est mauvais ; cinq, c’est très bien.', 'Écrivez comment c’était, et votre nom.', 'Appuyez sur Envoyer sur WhatsApp. Votre avis y est écrit : appuyez sur envoyer.'],
+      shop: ['Appuyez sur Ouvrir dans Google Maps : le chemin vers notre boutique s’affiche.', 'Ou écrivez-nous sur WhatsApp : un bouton pour les excursions et le transport, un autre pour les sacs.']
+    },
 
     faq: [
       ['Comment payer ?', 'Vous ne payez pas sur ce site. Votre commande s’ouvre dans WhatsApp et nous convenons du paiement avec vous là-bas.'],
@@ -204,6 +238,8 @@ window.TEXTS = {
     half: 'Medio día', full: 'Día completo',
     perPerson: 'por persona',
     book: 'Reservar',
+    details: 'Detalles', dayTitle: 'El día, paso a paso', knowTitle: 'Conviene saber',
+    departs: 'Salida: {h}', bookNext: 'Después eliges el día, la hora y cuántas personas sois.',
 
     packsLead: 'Varias cosas en un solo precio.',
     apart: '{p} si las reservas una por una',
@@ -212,6 +248,8 @@ window.TEXTS = {
     monthBefore: 'Mes anterior', monthAfter: 'Mes siguiente',
     fullNote: 'Los días tachados están llenos.', fullDay: 'lleno',
     needDay: 'Elige un día', needHour: 'Elige una hora', needBoth: 'Elige un día y una hora',
+    needTime: 'Elige la hora', needHalf: 'Elige AM o PM', late: 'Esa hora ya ha pasado hoy. Elige una más tarde.',
+    hourWord: 'Hora', minuteWord: 'Minutos', minuteShort: 'Min', am: 'mañana', pm: 'tarde, noche',
     people: 'Personas', less: 'Una menos', more: 'Una más',
     place: '¿Dónde te alojas?', needPlace: 'Escribe dónde te alojas o añade tu ubicación.',
     who: 'Tu nombre completo', needWho: 'Escribe tu nombre.',
@@ -246,6 +284,19 @@ window.TEXTS = {
 
     picturesLead: 'En la ruta y en la tienda.',
     before: 'Anterior', after: 'Siguiente', close: 'Cerrar', play: 'Ver el vídeo', open: 'Abrir: {name}',
+
+    howTitle: 'Cómo funciona', gotIt: 'Entendido',
+    howEnd: 'Después abre la cesta, el círculo de abajo, y envía tu pedido por WhatsApp.',
+    how: {
+      trips: ['Pulsa Detalles bajo la excursión que te guste.', 'Mira las fotos y lee cómo es el día.', 'Pulsa Reservar al final de la página.', 'Elige el día y la hora.', 'Escribe dónde te alojas y tu nombre. Elige cuántas personas sois.', 'Pulsa Añadir a la cesta.'],
+      packs: ['Pulsa Detalles bajo el paquete que te guste.', 'Mira las fotos y lee qué incluye.', 'Pulsa Reservar al final de la página.', 'Elige el día y la hora.', 'Escribe dónde te alojas y tu nombre. Elige cuántas personas sois.', 'Pulsa Añadir a la cesta.'],
+      rides: ['Desde: escribe dónde estás o pulsa el botón de Google Maps.', 'Hasta: escribe el nombre del lugar adonde vas.', 'Elige el día.', 'Elige la hora: la hora, los minutos y luego AM o PM.', 'Elige cuántas personas sois.', 'Pulsa Añadir a la cesta.'],
+      bags: ['Pulsa las fotos pequeñas para ver el bolso de cerca.', 'Pulsa Añadir a la cesta.', '¿Quieres otra piel, tamaño o asa? Pulsa Personaliza tu bolso y escríbenos.'],
+      pictures: ['Desliza la fila hacia la izquierda con el dedo, o pulsa las flechas.', 'Pulsa una foto para verla en grande.', 'Pulsa el triángulo para ver el vídeo de nuestra tienda.'],
+      questions: ['Pulsa una pregunta para leer la respuesta.', '¿Tu pregunta no está? Escríbenos por WhatsApp: los botones están en Tienda y ubicación.'],
+      reviews: ['Pulsa las estrellas: una es mal, cinco es muy bien.', 'Escribe qué tal fue, y tu nombre.', 'Pulsa Enviar por WhatsApp. Tu opinión está escrita allí: pulsa enviar.'],
+      shop: ['Pulsa Abrir en Google Maps: te enseña el camino a nuestra tienda.', 'O escríbenos por WhatsApp: un botón para excursiones y transporte, otro para bolsos.']
+    },
 
     faq: [
       ['¿Cómo pago?', 'En esta web no se paga. Tu pedido se abre en WhatsApp y allí acordamos el pago contigo.'],

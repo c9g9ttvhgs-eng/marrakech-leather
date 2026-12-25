@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!-- Raise data-version with every change to the site: a page left open on a phone then loads the new one by itself. -->
-<html lang="en" data-version="3">
+<html lang="en" data-version="4">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -17,7 +17,9 @@
 <link rel="preload" href="fonts/jost-400-500.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
 <script src="data.js" defer></script>
+<script src="details.js" defer></script>
 <script src="texts.js" defer></script>
+<script src="motion.js" defer></script>
 <script src="app.js" defer></script>
 </head>
 <body id="top">
@@ -31,6 +33,7 @@
     <a href="#bags" data-t="bags">Bags</a>
   </nav>
   <a class="brand" href="#top">I am not a tourist guide</a>
+  <a class="mark" href="#top" data-al="home" aria-label="Home"><img src="img/logo-phone.png" width="48" height="48" alt=""></a>
   <div class="tools">
     <div role="group" data-al="language" aria-label="Language">
       <button type="button" data-lang="en" aria-label="English">EN</button><button type="button" data-lang="fr" aria-label="Français">FR</button><button type="button" data-lang="es" aria-label="Español">ES</button>
@@ -53,14 +56,14 @@
 </section>
 
 <section class="part" id="trips">
-  <h2 class="name" data-t="trips">Excursions</h2>
+  <div class="name"><h2 data-t="trips">Excursions</h2><button type="button" class="help" data-help="trips" aria-haspopup="dialog" data-al="howTitle" aria-label="How it works"><span aria-hidden="true">!</span></button></div>
   <p class="lead" data-t="tripsLead">Where do you want to go?</p>
   <div class="row trips" id="tripList"></div>
-  <div class="band"><div class="row panel" data-panel="trip"><div class="side" data-p="photos"></div></div></div>
+  <div class="band" hidden><div class="row panel" data-panel="trip"><div class="side" data-p="photos"></div></div></div>
 </section>
 
 <section class="part" id="packs">
-  <h2 class="name" data-t="packs">Excursion packages</h2>
+  <div class="name"><h2 data-t="packs">Excursion packages</h2><button type="button" class="help" data-help="packs" aria-haspopup="dialog" data-al="howTitle" aria-label="How it works"><span aria-hidden="true">!</span></button></div>
   <p class="lead" data-t="packsLead">Several things in one price.</p>
   <div class="row packs">
     <img src="img/trips/evening.webp" width="900" height="900" loading="lazy" data-alt="eveningAlt" alt="A line of camels against an orange evening sky">
@@ -70,31 +73,31 @@
 </section>
 
 <section class="part" id="rides">
-  <h2 class="name" data-t="rides">Transport</h2>
+  <div class="name"><h2 data-t="rides">Transport</h2><button type="button" class="help" data-help="rides" aria-haspopup="dialog" data-al="howTitle" aria-label="How it works"><span aria-hidden="true">!</span></button></div>
   <p class="lead" data-t="ridesLead">Where from, where to, and when?</p>
   <div class="band"><div class="row panel" data-panel="ride"><div class="side ways" data-p="ways"></div></div></div>
 </section>
 
 <section class="part" id="bags">
-  <h2 class="name" data-t="bags">Bags</h2>
+  <div class="name"><h2 data-t="bags">Bags</h2><button type="button" class="help" data-help="bags" aria-haspopup="dialog" data-al="howTitle" aria-label="How it works"><span aria-hidden="true">!</span></button></div>
   <p class="lead" data-t="bagsLead">Stitched by hand in our shop.</p>
   <div class="row bags" id="bagList"></div>
 </section>
 
 <section id="pictures">
-  <h2 class="name" data-t="pictures">Pictures</h2>
+  <div class="name"><h2 data-t="pictures">Pictures</h2><button type="button" class="help" data-help="pictures" aria-haspopup="dialog" data-al="howTitle" aria-label="How it works"><span aria-hidden="true">!</span></button></div>
   <p class="lead" data-t="picturesLead">On the road and in the shop.</p>
   <div class="strip" id="strip"></div>
   <p class="arrows"><button type="button" class="pill" data-strip="-1" data-al="before" aria-label="Previous"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" class="pill" data-strip="1" data-al="after" aria-label="Next"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M9 5l7 7-7 7"/></svg></button></p>
 </section>
 
 <section class="part narrow" id="questions">
-  <h2 class="name" data-t="questions">Questions</h2>
+  <div class="name"><h2 data-t="questions">Questions</h2><button type="button" class="help" data-help="questions" aria-haspopup="dialog" data-al="howTitle" aria-label="How it works"><span aria-hidden="true">!</span></button></div>
   <div id="faq"></div>
 </section>
 
 <section class="part narrow" id="reviews">
-  <h2 class="name" data-t="reviews">Reviews</h2>
+  <div class="name"><h2 data-t="reviews">Reviews</h2><button type="button" class="help" data-help="reviews" aria-haspopup="dialog" data-al="howTitle" aria-label="How it works"><span aria-hidden="true">!</span></button></div>
   <div class="review">
     <div id="reviewList"></div>
     <fieldset class="stars" id="stars"><legend class="mut" data-t="stars">Your stars</legend></fieldset>
@@ -106,7 +109,7 @@
 </section>
 
 <section class="part" id="shop">
-  <h2 class="name" data-t="shop">Shop and location</h2>
+  <div class="name"><h2 data-t="shop">Shop and location</h2><button type="button" class="help" data-help="shop" aria-haspopup="dialog" data-al="howTitle" aria-label="How it works"><span aria-hidden="true">!</span></button></div>
   <div class="row place">
     <img src="img/shopfront.jpg" width="1000" height="1042" loading="lazy" data-alt="shopAlt" alt="The front of our leather shop, with bags and slippers on display">
     <div>
@@ -125,7 +128,6 @@
 </main>
 
 <footer>
-  <img src="img/logo-round.png" width="140" height="140" loading="lazy" alt="I am not a tourist guide">
   <nav aria-label="I am not a tourist guide">
     <a href="#trips" data-t="trips">Excursions</a>
     <a href="#packs" data-t="packs">Excursion packages</a>
@@ -195,33 +197,54 @@
     <h3 data-p="title" tabindex="-1"></h3>
     <p class="mut" data-p="note" hidden></p>
     <div data-p="day">
-      <p class="label" data-t="needDay">Choose a day</p>
+      <p class="label"><b class="no" aria-hidden="true"></b><span data-t="needDay">Choose a day</span></p>
       <div class="month"><button type="button" class="round" data-month="-1" data-al="monthBefore" aria-label="Month before"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M15 5l-7 7 7 7"/></svg></button><span data-p="month" aria-live="polite"></span><button type="button" class="round" data-month="1" data-al="monthAfter" aria-label="Month after"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M9 5l7 7-7 7"/></svg></button></div>
       <div class="days" data-p="days"></div>
       <p class="mut small" data-p="full" data-t="fullNote">Crossed-out days are full.</p>
     </div>
     <div data-p="hour">
-      <p class="label" data-t="needHour">Choose an hour</p>
+      <p class="label"><b class="no" aria-hidden="true"></b><span data-p="hourWord">Choose an hour</span></p>
       <div class="hours" data-p="hours"></div>
-      <select class="pill clock" data-p="clock" data-al="needHour" aria-label="Choose an hour"></select>
+      <div class="clock" data-p="clock">
+        <select class="pill" data-time="h" data-al="hourWord" aria-label="Hour"></select>
+        <b aria-hidden="true">:</b>
+        <select class="pill" data-time="m" data-al="minuteWord" aria-label="Minutes"></select>
+        <div class="half"><button type="button" class="pill" data-half="AM" aria-pressed="false">AM <small data-t="am">morning</small></button><button type="button" class="pill" data-half="PM" aria-pressed="false">PM <small data-t="pm">afternoon, evening</small></button></div>
+      </div>
+      <p class="warn small" data-p="late" role="alert"></p>
     </div>
   </div>
   <div class="form">
     <div class="where" data-p="ask0">
-      <label class="line"><span></span><input aria-required="true"></label>
+      <label class="line"><b class="no" aria-hidden="true"></b><span></span><input aria-required="true" enterkeyhint="next"></label>
       <button type="button" class="pill" data-locate><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 21.5c4.2-4.6 6.8-8.1 6.8-11.7a6.8 6.8 0 1 0-13.6 0c0 3.6 2.6 7.1 6.8 11.7Z"/><circle cx="12" cy="9.8" r="2.5"/></svg><span data-p="locate"></span></button>
       <p class="here" data-p="here" hidden><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 21.5c4.2-4.6 6.8-8.1 6.8-11.7a6.8 6.8 0 1 0-13.6 0c0 3.6 2.6 7.1 6.8 11.7Z"/><circle cx="12" cy="9.8" r="2.5"/></svg><span><span data-t="spotDone">Your location is added.</span> <a data-p="see" target="_blank" rel="noopener" data-t="spotSee">See it on Google Maps</a></span><button type="button" class="round" data-forget data-al="spotRemove" aria-label="Remove your location"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M5 5l14 14M19 5L5 19"/></svg></button></p>
       <p class="warn small" data-p="nowhere" role="alert"></p>
     </div>
-    <label class="line" data-p="ask1"><span></span><input aria-required="true"></label>
-    <div>
-      <p class="label" data-t="people">People</p>
+    <label class="line" data-p="ask1"><b class="no" aria-hidden="true"></b><span></span><input aria-required="true" enterkeyhint="done"></label>
+    <div data-p="people">
+      <p class="label"><b class="no" aria-hidden="true"></b><span data-t="people">People</span></p>
       <div class="count"><button type="button" class="pill" data-n="-1" data-al="less" aria-label="One less">−</button><output class="num" data-p="n">2</output><button type="button" class="pill" data-n="1" data-al="more" aria-label="One more">+</button></div>
     </div>
     <div class="sum"><p class="mut" data-p="chosen" aria-live="polite"></p><p class="big num" data-p="total"></p><p data-p="later" data-t="ridePrice" hidden>We tell you the price on WhatsApp.</p></div>
-    <button type="button" class="pill solid wide" data-add data-t="add">Add to basket</button>
+    <button type="button" class="pill solid wide tall" data-add data-p="add"><b class="no" aria-hidden="true"></b><span data-t="add">Add to basket</span></button>
   </div>
 </template>
+
+<!-- The page of one excursion or package. Its texts and pictures are in details.js. -->
+<dialog id="more" aria-labelledby="moreTitle">
+  <div class="name"><h2 id="moreTitle" tabindex="-1"></h2><button type="button" class="round" data-close data-al="close" aria-label="Close"><svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div>
+  <div id="moreBody"></div>
+</dialog>
+
+<dialog id="help" aria-labelledby="helpTitle">
+  <div class="card">
+    <div class="head"><div><p class="mut small" data-t="howTitle">How it works</p><h2 id="helpTitle" tabindex="-1"></h2></div><button type="button" class="round" data-close data-al="close" aria-label="Close"><svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div>
+    <ol id="helpSteps"></ol>
+    <p id="helpEnd"><svg aria-hidden="true" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3.2 10h17.6M5 10l1.5 9.2c.1.5.5.8 1 .8h9c.5 0 .9-.3 1-.8L19 10M8 10l3.2-6M16 10l-3.2-6M9.3 13.3l.4 3.5M12 13.3v3.5M14.7 13.3l-.4 3.5"/></svg><span data-t="howEnd">Then open the basket, the circle at the bottom, and send your order on WhatsApp.</span></p>
+    <button type="button" class="pill solid wide" data-close data-t="gotIt">Got it</button>
+  </div>
+</dialog>
 
 <dialog id="view" aria-labelledby="viewText">
   <button type="button" class="round" id="viewClose" data-close data-al="close" aria-label="Close"><svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
